@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Logistics Reach &amp; Coverage Map</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "primary-dark": "#0b6bcb",
+                        "accent": "#f97316",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .map-container {
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        @keyframes ripple {
+            0% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+            100% {
+                transform: scale(2.5);
+                opacity: 0;
+            }
+        }
+        
+        .animate-ripple {
+            animation: ripple 2s infinite ease-out;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-[#111418] overflow-hidden flex flex-col h-screen">
+<!-- Top Navigation -->
+<header class="flex-none flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e5e7eb] px-6 py-3 bg-white z-30 shadow-sm">
+<div class="flex items-center gap-3 text-[#111418]">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">local_shipping</span>
+</div>
+<h2 class="text-[#111418] text-lg font-bold leading-tight tracking-[-0.015em]">FastFare Logistics</h2>
+</div>
+<div class="hidden md:flex flex-1 justify-end gap-8 items-center">
+<nav class="flex items-center gap-6">
+<a class="text-[#111418] text-sm font-medium hover:text-primary transition-colors" href="#">Network</a>
+<a class="text-[#111418] text-sm font-medium hover:text-primary transition-colors" href="#">Services</a>
+<a class="text-[#111418] text-sm font-medium hover:text-primary transition-colors" href="#">Technology</a>
+</nav>
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center rounded-lg h-9 px-4 text-sm font-medium text-[#111418] hover:bg-gray-100 transition-colors">
+                    Log In
+                </button>
+<button class="flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 px-4 bg-primary text-white text-sm font-bold shadow-md hover:bg-primary-dark transition-colors">
+<span class="truncate">Get Quote</span>
+</button>
+</div>
+</div>
+<button class="md:hidden flex items-center text-[#111418]">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<!-- Main Content Area -->
+<div class="flex flex-1 overflow-hidden relative">
+<!-- Left Sidebar / Floating Panel on Mobile -->
+<aside class="w-full md:w-[420px] lg:w-[460px] flex flex-col border-r border-[#e5e7eb] bg-white z-20 overflow-y-auto scrollbar-hide shadow-[4px_0_24px_rgba(0,0,0,0.02)] h-full absolute md:relative transform transition-transform duration-300 ease-in-out md:translate-x-0 -translate-x-full" id="sidebar">
+<div class="p-6 lg:p-8 flex flex-col gap-8">
+<!-- Header Text -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 text-accent text-sm font-bold uppercase tracking-wider">
+<span class="size-2 rounded-full bg-accent animate-pulse"></span>
+                        Live Network Status
+                    </div>
+<h1 class="text-[#111418] tracking-tight text-3xl lg:text-4xl font-black leading-tight">
+                        Logistics Reach <br/>&amp; Coverage
+                    </h1>
+<p class="text-slate-500 text-base font-normal leading-relaxed mt-1">
+                        We deliver to every corner of India. Check serviceability for your location instantly.
+                    </p>
+</div>
+<!-- Search Component -->
+<div class="bg-slate-50 p-1 rounded-xl border border-slate-200 shadow-sm">
+<div class="bg-white rounded-lg p-4 flex flex-col gap-3">
+<label class="text-xs font-semibold text-slate-500 uppercase tracking-wide ml-1">Check Pincode</label>
+<div class="flex w-full items-center gap-2">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-lg text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" placeholder="Enter 6-digit Pincode" type="text"/>
+</div>
+<button class="bg-primary hover:bg-primary-dark text-white rounded-lg px-5 py-3 text-sm font-bold transition-colors shadow-md shadow-primary/20">
+                                Check
+                            </button>
+</div>
+</div>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 gap-4">
+<!-- Stat Card 1 -->
+<div class="flex items-center p-5 rounded-xl border border-slate-100 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-md transition-shadow">
+<div class="size-12 rounded-full bg-blue-50 text-primary flex items-center justify-center mr-4">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div>
+<p class="text-slate-500 text-sm font-medium">Pin Codes Covered</p>
+<p class="text-[#111418] text-2xl font-bold tracking-tight">24,000+</p>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="flex items-center p-5 rounded-xl border border-slate-100 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-md transition-shadow">
+<div class="size-12 rounded-full bg-orange-50 text-accent flex items-center justify-center mr-4">
+<span class="material-symbols-outlined">apartment</span>
+</div>
+<div>
+<p class="text-slate-500 text-sm font-medium">Metro City Coverage</p>
+<p class="text-[#111418] text-2xl font-bold tracking-tight">100%</p>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="flex items-center p-5 rounded-xl border border-slate-100 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-md transition-shadow">
+<div class="size-12 rounded-full bg-green-50 text-emerald-600 flex items-center justify-center mr-4">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div>
+<p class="text-slate-500 text-sm font-medium">Delivery Operations</p>
+<p class="text-[#111418] text-2xl font-bold tracking-tight">24/7</p>
+</div>
+</div>
+</div>
+<!-- Secondary Actions -->
+<div class="mt-auto pt-4 border-t border-slate-100">
+<a class="flex items-center justify-between group p-2 rounded-lg hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">download</span>
+<span class="text-sm font-medium text-slate-600 group-hover:text-primary transition-colors">Download complete serviceability list</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-sm">arrow_forward_ios</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Right Map Area -->
+<main class="flex-1 relative bg-slate-50 overflow-hidden map-container group">
+<!-- Map Controls -->
+<div class="absolute bottom-8 right-8 flex flex-col gap-2 z-10">
+<button class="size-10 bg-white rounded-lg shadow-lg flex items-center justify-center text-slate-700 hover:text-primary hover:bg-slate-50 transition-colors border border-slate-100">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="size-10 bg-white rounded-lg shadow-lg flex items-center justify-center text-slate-700 hover:text-primary hover:bg-slate-50 transition-colors border border-slate-100">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<button class="size-10 bg-white rounded-lg shadow-lg flex items-center justify-center text-slate-700 hover:text-primary hover:bg-slate-50 transition-colors border border-slate-100 mt-2">
+<span class="material-symbols-outlined">my_location</span>
+</button>
+</div>
+<!-- Map Legend -->
+<div class="absolute top-6 right-6 bg-white/90 backdrop-blur-sm p-4 rounded-lg shadow-sm border border-slate-200 z-10 hidden sm:block">
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-3">
+<div class="size-3 rounded-full bg-accent ring-4 ring-accent/20"></div>
+<span class="text-xs font-semibold text-slate-700">Regional Hubs</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="size-2 rounded-full bg-primary"></div>
+<span class="text-xs font-medium text-slate-500">Serviceable Area</span>
+</div>
+</div>
+</div>
+<!-- Mobile Toggle for Sidebar -->
+<button class="md:hidden absolute top-4 left-4 z-30 bg-white p-2 rounded-lg shadow-lg text-slate-700 border border-slate-200" onclick="document.getElementById('sidebar').classList.toggle('-translate-x-full')">
+<span class="material-symbols-outlined">menu_open</span>
+</button>
+<!-- Map Visualization -->
+<div class="w-full h-full flex items-center justify-center relative overflow-hidden">
+<!-- Using a styled container to represent the map for the design -->
+<div class="relative w-[800px] h-[800px] opacity-90 scale-75 md:scale-90 lg:scale-100 transition-transform duration-700">
+<!-- Base Map Image -->
+<img alt="Interactive vector map of India showing extensive logistics coverage across states" class="w-full h-full object-contain opacity-20 drop-shadow-xl" data-location="India" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSouf50R7PKZrxFPW6gAzN5dd2zrCyAyauLVlaGfLr64cFgS1WhUoUIL94fT448YTj-tPan7guW91iCgF81Qa4XaEx0Yo6K_LYgjJGTg46Vz6TMIhoCA2tMgNwBEFPNJEGAa4Xd_bNeTWkVWZF130RRDxAlDjDpj4XvhwzX9z-n7XOqZLPZF_sHPNqQBiLRv-hadlTEV8wiu-TDkqrIF3mJiBF01Ub1LqxxkWKqKoMFBUePNnEhiBr_vU9GHY0Tc0C_rMZTQ6H3cY" style="filter: grayscale(100%) contrast(1.2);"/>
+<!-- Hub Markers (Pulsing) -->
+<!-- Delhi Hub -->
+<div class="absolute top-[28%] left-[32%] flex flex-col items-center group/marker cursor-pointer z-20">
+<div class="relative flex items-center justify-center">
+<div class="absolute size-12 bg-accent/20 rounded-full animate-ripple"></div>
+<div class="absolute size-8 bg-accent/30 rounded-full animate-pulse"></div>
+<div class="size-4 bg-accent border-2 border-white rounded-full shadow-lg relative z-10 group-hover/marker:scale-125 transition-transform"></div>
+</div>
+<div class="mt-2 px-3 py-1 bg-white rounded-md shadow-md border border-slate-100 opacity-0 group-hover/marker:opacity-100 transition-opacity -translate-y-1 group-hover/marker:translate-y-0 duration-300">
+<p class="text-xs font-bold text-slate-800">Delhi Hub</p>
+<p class="text-[10px] text-slate-500">Processing: 45k/day</p>
+</div>
+</div>
+<!-- Mumbai Hub -->
+<div class="absolute top-[52%] left-[20%] flex flex-col items-center group/marker cursor-pointer z-20">
+<div class="relative flex items-center justify-center">
+<div class="absolute size-12 bg-accent/20 rounded-full animate-ripple" style="animation-delay: 0.5s;"></div>
+<div class="absolute size-8 bg-accent/30 rounded-full animate-pulse"></div>
+<div class="size-4 bg-accent border-2 border-white rounded-full shadow-lg relative z-10 group-hover/marker:scale-125 transition-transform"></div>
+</div>
+<div class="mt-2 px-3 py-1 bg-white rounded-md shadow-md border border-slate-100 opacity-0 group-hover/marker:opacity-100 transition-opacity -translate-y-1 group-hover/marker:translate-y-0 duration-300">
+<p class="text-xs font-bold text-slate-800">Mumbai Hub</p>
+<p class="text-[10px] text-slate-500">Processing: 60k/day</p>
+</div>
+</div>
+<!-- Bangalore Hub -->
+<div class="absolute top-[72%] left-[32%] flex flex-col items-center group/marker cursor-pointer z-20">
+<div class="relative flex items-center justify-center">
+<div class="absolute size-12 bg-accent/20 rounded-full animate-ripple" style="animation-delay: 1s;"></div>
+<div class="absolute size-8 bg-accent/30 rounded-full animate-pulse"></div>
+<div class="size-4 bg-accent border-2 border-white rounded-full shadow-lg relative z-10 group-hover/marker:scale-125 transition-transform"></div>
+</div>
+<div class="mt-2 px-3 py-1 bg-white rounded-md shadow-md border border-slate-100 opacity-0 group-hover/marker:opacity-100 transition-opacity -translate-y-1 group-hover/marker:translate-y-0 duration-300">
+<p class="text-xs font-bold text-slate-800">Bangalore Hub</p>
+<p class="text-[10px] text-slate-500">Processing: 52k/day</p>
+</div>
+</div>
+<!-- Coverage Dots (Decorating the map) -->
+<!-- North -->
+<div class="absolute top-[22%] left-[30%] size-1.5 bg-primary/60 rounded-full"></div>
+<div class="absolute top-[24%] left-[34%] size-1.5 bg-primary/60 rounded-full"></div>
+<div class="absolute top-[26%] left-[28%] size-2 bg-primary rounded-full animate-pulse"></div>
+<div class="absolute top-[29%] left-[36%] size-1 bg-primary/40 rounded-full"></div>
+<!-- West -->
+<div class="absolute top-[48%] left-[18%] size-1.5 bg-primary/60 rounded-full"></div>
+<div class="absolute top-[50%] left-[24%] size-2 bg-primary rounded-full"></div>
+<div class="absolute top-[55%] left-[26%] size-1.5 bg-primary/60 rounded-full"></div>
+<div class="absolute top-[58%] left-[22%] size-1.5 bg-primary/60 rounded-full"></div>
+<!-- Central -->
+<div class="absolute top-[45%] left-[35%] size-2 bg-primary rounded-full animate-pulse" style="animation-delay: 0.2s;"></div>
+<div class="absolute top-[48%] left-[40%] size-1.5 bg-primary/60 rounded-full"></div>
+<div class="absolute top-[52%] left-[38%] size-1.5 bg-primary/60 rounded-full"></div>
+<!-- East -->
+<div class="absolute top-[42%] left-[65%] size-2 bg-primary rounded-full animate-pulse hover:scale-150 transition-transform cursor-pointer" title="Kolkata"></div>
+<div class="absolute top-[40%] left-[62%] size-1.5 bg-primary/60 rounded-full"></div>
+<div class="absolute top-[44%] left-[68%] size-1 bg-primary/40 rounded-full"></div>
+<!-- South -->
+<div class="absolute top-[68%] left-[28%] size-1.5 bg-primary/60 rounded-full"></div>
+<div class="absolute top-[75%] left-[30%] size-2 bg-primary rounded-full"></div>
+<div class="absolute top-[78%] left-[36%] size-1.5 bg-primary/60 rounded-full"></div>
+<div class="absolute top-[82%] left-[34%] size-1 bg-primary/40 rounded-full"></div>
+<div class="absolute top-[70%] left-[40%] size-2 bg-primary rounded-full animate-pulse hover:scale-150 transition-transform cursor-pointer" title="Chennai"></div>
+<!-- Connecting Lines (Abstract) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none opacity-20" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="line-gradient" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#137fec;stop-opacity:0"></stop>
+<stop offset="50%" style="stop-color:#137fec;stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:#137fec;stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+<!-- Delhi to Mumbai -->
+<path d="M 256 224 Q 220 320 160 416" fill="none" stroke="url(#line-gradient)" stroke-dasharray="4 4" stroke-width="1"></path>
+<!-- Mumbai to Bangalore -->
+<path d="M 160 416 Q 200 500 256 576" fill="none" stroke="url(#line-gradient)" stroke-dasharray="4 4" stroke-width="1"></path>
+<!-- Bangalore to Chennai -->
+<path d="M 256 576 Q 300 560 320 560" fill="none" stroke="url(#line-gradient)" stroke-dasharray="4 4" stroke-width="1"></path>
+<!-- Delhi to Kolkata -->
+<path d="M 256 224 Q 400 300 520 336" fill="none" stroke="url(#line-gradient)" stroke-dasharray="4 4" stroke-width="1"></path>
+</svg>
+</div>
+</div>
+</main>
+</div>
+</body></html>

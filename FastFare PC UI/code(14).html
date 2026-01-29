@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inter-Warehouse Stock Transfer - FastFare Logistics</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+              "surface-light": "#ffffff",
+              "surface-dark": "#1a2632",
+              "text-main": "#111418",
+              "text-secondary": "#617589",
+              "border-color": "#dbe0e6",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main dark:text-white relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-border-color bg-surface-light px-10 py-3 dark:bg-surface-dark dark:border-gray-800">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-text-main dark:text-white">
+<div class="size-8 text-primary">
+<svg class="w-full h-full" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.8261 30.5736C16.7203 29.8826 20.2244 29.4783 24 29.4783C27.7756 29.4783 31.2797 29.8826 34.1739 30.5736C36.9144 31.2278 39.9967 32.7669 41.3563 33.8352L24.8486 7.36089C24.4571 6.73303 23.5429 6.73303 23.1514 7.36089L6.64374 33.8352C8.00331 32.7669 11.0856 31.2278 13.8261 30.5736Z" fill="currentColor"></path>
+<path clip-rule="evenodd" d="M39.998 35.764C39.9944 35.7463 39.9875 35.7155 39.9748 35.6706C39.9436 35.5601 39.8949 35.4259 39.8346 35.2825C39.8168 35.2403 39.7989 35.1993 39.7813 35.1602C38.5103 34.2887 35.9788 33.0607 33.7095 32.5189C30.9875 31.8691 27.6413 31.4783 24 31.4783C20.3587 31.4783 17.0125 31.8691 14.2905 32.5189C12.0012 33.0654 9.44505 34.3104 8.18538 35.1832C8.17384 35.2075 8.16216 35.233 8.15052 35.2592C8.09919 35.3751 8.05721 35.4886 8.02977 35.589C8.00356 35.6848 8.00039 35.7333 8.00004 35.7388C8.00004 35.739 8 35.7393 8.00004 35.7388C8.00004 35.7641 8.0104 36.0767 8.68485 36.6314C9.34546 37.1746 10.4222 37.7531 11.9291 38.2772C14.9242 39.319 19.1919 40 24 40C28.8081 40 33.0758 39.319 36.0709 38.2772C37.5778 37.7531 38.6545 37.1746 39.3151 36.6314C39.9006 36.1499 39.9857 35.8511 39.998 35.764ZM4.95178 32.7688L21.4543 6.30267C22.6288 4.4191 25.3712 4.41909 26.5457 6.30267L43.0534 32.777C43.0709 32.8052 43.0878 32.8338 43.104 32.8629L41.3563 33.8352C43.104 32.8629 43.1038 32.8626 43.104 32.8629L43.1051 32.865L43.1065 32.8675L43.1101 32.8739L43.1199 32.8918C43.1276 32.906 43.1377 32.9246 43.1497 32.9473C43.1738 32.9925 43.2062 33.0545 43.244 33.1299C43.319 33.2792 43.4196 33.489 43.5217 33.7317C43.6901 34.1321 44 34.9311 44 35.7391C44 37.4427 43.003 38.7775 41.8558 39.7209C40.6947 40.6757 39.1354 41.4464 37.385 42.0552C33.8654 43.2794 29.133 44 24 44C18.867 44 14.1346 43.2794 10.615 42.0552C8.86463 41.4464 7.30529 40.6757 6.14419 39.7209C4.99695 38.7775 3.99999 37.4427 3.99999 35.7391C3.99999 34.8725 4.29264 34.0922 4.49321 33.6393C4.60375 33.3898 4.71348 33.1804 4.79687 33.0311C4.83898 32.9556 4.87547 32.8935 4.9035 32.8471C4.91754 32.8238 4.92954 32.8043 4.93916 32.7889L4.94662 32.777L4.95178 32.7688ZM35.9868 29.004L24 9.77997L12.0131 29.004C12.4661 28.8609 12.9179 28.7342 13.3617 28.6282C16.4281 27.8961 20.0901 27.4783 24 27.4783C27.9099 27.4783 31.5719 27.8961 34.6383 28.6282C35.082 28.7342 35.5339 28.8609 35.9868 29.004Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">FastFare Logistics</h2>
+</div>
+<nav class="flex items-center gap-9">
+<a class="text-sm font-medium leading-normal text-text-main dark:text-gray-200" href="#">Dashboard</a>
+<a class="text-sm font-medium leading-normal text-text-main dark:text-gray-200" href="#">Inventory</a>
+<a class="text-sm font-medium leading-normal text-primary" href="#">Transfers</a>
+<a class="text-sm font-medium leading-normal text-text-main dark:text-gray-200" href="#">Reports</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-text-secondary">notifications</button>
+<button class="material-symbols-outlined text-text-secondary">settings</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-9 border border-border-color" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCPytLktdVHqJLIAMxVmszgu6e2TFDAx-u1o3-qW9NmcWluJStWJ79oaKeQbiOKR2BSEvpEH7l3KLxeed11hfPn_urur4X13kLL22ZeGfnv3uNFOozL7oZYwDGK7lpH8yzcTa2quq_kHJceUmdO5TvygAZZfqznPOPNs5tNWQ615P8n8A3zqXpoC1IWkeVt8U-kLvv51KTRJmWzLdaHDu7D5teLWk93Cs2n_hVJxfYOUHVBE9K5jPqLhrlVjAHHlmfYvApM7V08M_0");'></div>
+</div>
+</div>
+</header>
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-6 md:px-12 lg:px-40 flex flex-1 justify-center py-8">
+<div class="layout-content-container flex flex-col max-w-[1200px] flex-1 gap-8">
+<!-- Breadcrumbs & Heading -->
+<div class="flex flex-col gap-2">
+<div class="flex flex-wrap gap-2 items-center text-sm">
+<a class="text-text-secondary hover:text-primary transition-colors font-medium" href="#">Home</a>
+<span class="text-text-secondary material-symbols-outlined text-[16px]">chevron_right</span>
+<a class="text-text-secondary hover:text-primary transition-colors font-medium" href="#">Inventory</a>
+<span class="text-text-secondary material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-text-main dark:text-white font-medium">New Transfer</span>
+</div>
+<div class="flex justify-between items-end">
+<div>
+<h1 class="text-text-main dark:text-white text-3xl font-black leading-tight tracking-[-0.033em]">Inter-Warehouse Stock Transfer</h1>
+<p class="text-text-secondary mt-1">Move inventory between FastFare locations efficiently.</p>
+</div>
+<div class="bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1">
+<span class="size-2 rounded-full bg-blue-500 animate-pulse"></span>
+                            Status: Draft
+                        </div>
+</div>
+</div>
+<!-- Custom Stepper -->
+<div class="w-full">
+<div class="flex items-center w-full">
+<!-- Step 1: Complete -->
+<div class="flex flex-col items-center relative group">
+<div class="flex items-center justify-center size-10 rounded-full bg-primary text-white font-bold border-2 border-primary z-10 transition-all">
+<span class="material-symbols-outlined text-[20px]">check</span>
+</div>
+<div class="absolute top-12 whitespace-nowrap text-sm font-bold text-primary">Route Selection</div>
+</div>
+<!-- Connector 1-2 -->
+<div class="flex-auto border-t-2 border-primary mx-2"></div>
+<!-- Step 2: Active -->
+<div class="flex flex-col items-center relative group">
+<div class="flex items-center justify-center size-10 rounded-full bg-surface-light dark:bg-surface-dark text-primary font-bold border-2 border-primary z-10 shadow-[0_0_0_4px_rgba(19,127,236,0.15)] transition-all">
+                                2
+                            </div>
+<div class="absolute top-12 whitespace-nowrap text-sm font-bold text-text-main dark:text-white">SKU Selection</div>
+</div>
+<!-- Connector 2-3 -->
+<div class="flex-auto border-t-2 border-border-color mx-2"></div>
+<!-- Step 3: Pending -->
+<div class="flex flex-col items-center relative group">
+<div class="flex items-center justify-center size-10 rounded-full bg-background-light dark:bg-gray-800 text-text-secondary font-bold border-2 border-border-color z-10 transition-all">
+                                3
+                            </div>
+<div class="absolute top-12 whitespace-nowrap text-sm font-medium text-text-secondary">Logistics</div>
+</div>
+</div>
+</div>
+<!-- Main Layout Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-6">
+<!-- Left Column: Wizard Content -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<!-- Step 1 Summary (Completed State) -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl border border-border-color dark:border-gray-700 p-4 flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400 flex items-center justify-center">
+<span class="material-symbols-outlined">warehouse</span>
+</div>
+<div>
+<p class="text-xs text-text-secondary font-medium uppercase tracking-wider">Source</p>
+<p class="font-bold text-text-main dark:text-white">North Dist. Center (NY)</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary">arrow_forward</span>
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+<span class="material-symbols-outlined">store</span>
+</div>
+<div>
+<p class="text-xs text-text-secondary font-medium uppercase tracking-wider">Destination</p>
+<p class="font-bold text-text-main dark:text-white">Trenton Local Hub (NJ)</p>
+</div>
+</div>
+</div>
+<button class="text-sm font-medium text-primary hover:text-blue-600 dark:hover:text-blue-400 px-3 py-1.5 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors">
+                                Edit Route
+                            </button>
+</div>
+<!-- Step 2 Content (Active) -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl border border-border-color dark:border-gray-700 shadow-sm flex flex-col overflow-hidden">
+<div class="p-5 border-b border-border-color dark:border-gray-700 flex flex-wrap gap-4 justify-between items-center bg-gray-50/50 dark:bg-gray-800/50">
+<div>
+<h3 class="text-lg font-bold text-text-main dark:text-white">Select Inventory</h3>
+<p class="text-sm text-text-secondary">Search and add items to this transfer manifest.</p>
+</div>
+<div class="flex gap-2 w-full sm:w-auto">
+<div class="relative flex-1 sm:w-64">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-text-secondary text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-lg border border-border-color bg-white dark:bg-gray-900 dark:border-gray-600 focus:ring-2 focus:ring-primary focus:border-primary outline-none text-sm text-text-main dark:text-white" placeholder="Search by SKU or Name..." type="text"/>
+</div>
+<button class="flex items-center justify-center px-3 py-2 border border-border-color dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-text-secondary hover:text-text-main dark:hover:text-white transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Data Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm">
+<thead class="bg-gray-50 dark:bg-gray-800 text-text-secondary font-medium border-b border-border-color dark:border-gray-700">
+<tr>
+<th class="px-6 py-3 w-12"><input class="rounded border-gray-300 text-primary focus:ring-primary" type="checkbox"/></th>
+<th class="px-6 py-3">Product Details</th>
+<th class="px-6 py-3">SKU</th>
+<th class="px-6 py-3 text-right">Available Stock</th>
+<th class="px-6 py-3 w-40">Transfer Qty</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-color dark:divide-gray-700">
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors bg-blue-50/30 dark:bg-blue-900/10">
+<td class="px-6 py-4"><input checked="" class="rounded border-gray-300 text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded bg-gray-100 dark:bg-gray-700 bg-center bg-cover" data-alt="Industrial steel bearings close up" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCpTWJ4jZLIuWI6RxSsW7AwIoXsmUSF6by46IXjXySBJjTpEKQDJjBuK7ul9UGjMGh563XkjIyQSUcCrKXebgV1Xobkl_PFc6koU0avb-jjySH-H2oXSLcLrQI4NW2Z6yI2qFJpaYi0300WvYhPqe3bs1dT4xHP0tPwKD9YM7KVYaZlmcRLMThyd1O0p9XigqL76AzJHye87oJutUox1Vb-gSnMIXzSZ7LTMzF-UOI61GW4Jy6AboGPXOPnK8PTuJxrTwbcgxQa_BY");'></div>
+<div>
+<p class="font-bold text-text-main dark:text-white">Industrial Ball Bearings</p>
+<p class="text-xs text-text-secondary">Hardware / Mechanical</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-text-secondary">BB-X900-IND</td>
+<td class="px-6 py-4 text-right font-medium text-text-main dark:text-white">5,200 units</td>
+<td class="px-6 py-4">
+<input class="w-full px-3 py-1.5 rounded border border-primary bg-white dark:bg-gray-900 text-text-main dark:text-white font-medium focus:ring-2 focus:ring-primary outline-none" type="number" value="500"/>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<td class="px-6 py-4"><input class="rounded border-gray-300 text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded bg-gray-100 dark:bg-gray-700 bg-center bg-cover" data-alt="Coiled conveyor belt rubber" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCfOYbt-qd23471EExIf5nU96sb0oXqpgGVny7BrY_TLxb1psPsom8zpALVsuBl3_Q2iZ1FCxBjxooo_EGbyL8Dy6AfdMSKvErf-1ufRor8jJuktR5mrY_MzW2IQKb5feowpNLI2a446iMBJlZQOlyrPGmU73v1qy2nAsyLJO6F2Eo2eS_9vkYQvcio_X5-yoE4hvr7AJtAhHxi4-WCxiWZIaRTeU354nVI2Vql_R40g6lkhKMgkGphI7sOmlJ_H8lMLVahbbWzCto");'></div>
+<div>
+<p class="font-bold text-text-main dark:text-white">Rubber Conveyor Belt (5m)</p>
+<p class="text-xs text-text-secondary">Logistics / Equipment</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-text-secondary">CB-R500-STD</td>
+<td class="px-6 py-4 text-right font-medium text-text-main dark:text-white">124 units</td>
+<td class="px-6 py-4">
+<input class="w-full px-3 py-1.5 rounded border border-border-color dark:border-gray-600 bg-white dark:bg-gray-900 text-text-main dark:text-white focus:ring-2 focus:ring-primary outline-none" placeholder="0" type="number"/>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors bg-blue-50/30 dark:bg-blue-900/10">
+<td class="px-6 py-4"><input checked="" class="rounded border-gray-300 text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded bg-gray-100 dark:bg-gray-700 bg-center bg-cover" data-alt="Stack of cardboard shipping boxes" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC04_xXQeARL-Hl_utq3ZDDF3x3hie8y_BkHIoigORxdl-QLZXDlhC6ZBF8rV1TU_wjNqVM9Yn7zxPr7p1nYUlAZrRWuyIh7ROOuvDes2cg3hNJ8z-UFGDT-bq6XbTJ5f9rzIJIVRvvTK3ZGWzxLhRb-SJdTM0aXiLJMUilDhzA-FWjmS-t7Zyw6v5Sl0awS51o3_vuaE2hTwVQjqKCnNo87Sex8HUy0EL_JU-52eMpF4FbdeZDTv5ZkDKPPchDozGwOWQ1AJyhJcQ");'></div>
+<div>
+<p class="font-bold text-text-main dark:text-white">Shipping Box (XL)</p>
+<p class="text-xs text-text-secondary">Packaging</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-text-secondary">PKG-BOX-XL</td>
+<td class="px-6 py-4 text-right font-medium text-text-main dark:text-white">10,000 units</td>
+<td class="px-6 py-4">
+<input class="w-full px-3 py-1.5 rounded border border-primary bg-white dark:bg-gray-900 text-text-main dark:text-white font-medium focus:ring-2 focus:ring-primary outline-none" type="number" value="200"/>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<td class="px-6 py-4"><input class="rounded border-gray-300 text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded bg-gray-100 dark:bg-gray-700 bg-center bg-cover" data-alt="Roll of bubble wrap" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDaAaIUwqAQ4hK1hhtLh9mhxXodVtkn4ODVQt3LjqldEzZhi-oFc4lTTiRBkU-W8Ldbb3f-asA9qCB88aixogbHPIZ0D8FxAU2qyIUhZEffcr-BojhrBSz49Rf94eUzX1wL9R17V5S_Epab3KxxoozM1SUJgVchodc66hTfFJGBbUZV38CxPiAQ7sqFL2ioZPoFFS6NF4c4q8ESISofXQY_SaMqpD1SqO_GT8RSsh88K1iBY9GO8IWCjeLsg0xuatSZgGmMIVcUyVM");'></div>
+<div>
+<p class="font-bold text-text-main dark:text-white">Bubble Wrap Roll (50m)</p>
+<p class="text-xs text-text-secondary">Packaging</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-text-secondary">PKG-BUB-50</td>
+<td class="px-6 py-4 text-right font-medium text-text-main dark:text-white">45 rolls</td>
+<td class="px-6 py-4">
+<input class="w-full px-3 py-1.5 rounded border border-border-color dark:border-gray-600 bg-white dark:bg-gray-900 text-text-main dark:text-white focus:ring-2 focus:ring-primary outline-none" placeholder="0" type="number"/>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 border-t border-border-color dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex justify-between items-center text-sm">
+<span class="text-text-secondary">Showing 1-4 of 45 items</span>
+<div class="flex gap-2">
+<button class="px-3 py-1 rounded border border-border-color bg-white dark:bg-gray-700 dark:border-gray-600 text-text-secondary disabled:opacity-50" disabled="">Previous</button>
+<button class="px-3 py-1 rounded border border-border-color bg-white dark:bg-gray-700 dark:border-gray-600 text-text-main dark:text-white hover:bg-gray-100">Next</button>
+</div>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="flex justify-between items-center pt-4">
+<button class="px-6 py-3 rounded-lg border border-border-color dark:border-gray-600 text-text-main dark:text-white font-medium hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                                Back
+                            </button>
+<div class="flex gap-3">
+<button class="px-6 py-3 rounded-lg border border-border-color dark:border-gray-600 text-text-secondary font-medium hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                                    Save as Draft
+                                </button>
+<button class="px-8 py-3 rounded-lg bg-primary text-white font-bold hover:bg-blue-600 transition-colors shadow-lg shadow-blue-500/30 flex items-center gap-2">
+                                    Next: Logistics
+                                    <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Step 3 Preview (Inactive/Hint) -->
+<div class="opacity-50 pointer-events-none mt-4 border-t border-dashed border-border-color pt-8">
+<h4 class="text-text-secondary font-bold uppercase tracking-wider text-sm mb-4">Upcoming: Step 3 Logistics</h4>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="border border-border-color rounded-lg p-4 flex gap-3 items-start bg-surface-light">
+<div class="rounded-full bg-blue-100 p-2 text-primary"><span class="material-symbols-outlined">local_shipping</span></div>
+<div>
+<div class="font-bold text-text-main">FastFare Managed</div>
+<div class="text-xs text-text-secondary">Est. 2 days • $150.00</div>
+</div>
+</div>
+<div class="border border-border-color rounded-lg p-4 flex gap-3 items-start bg-surface-light">
+<div class="rounded-full bg-gray-100 p-2 text-gray-500"><span class="material-symbols-outlined">person</span></div>
+<div>
+<div class="font-bold text-text-main">Self-Managed</div>
+<div class="text-xs text-text-secondary">You arrange transport</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Summary Sticky -->
+<div class="lg:col-span-4">
+<div class="sticky top-6 flex flex-col gap-6">
+<!-- Review Card -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl border border-border-color dark:border-gray-700 shadow-lg overflow-hidden">
+<div class="p-5 border-b border-border-color dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex justify-between items-center">
+<h3 class="font-bold text-text-main dark:text-white">Review Transfer</h3>
+<span class="material-symbols-outlined text-text-secondary">assignment</span>
+</div>
+<!-- Map Visual -->
+<div class="h-40 bg-gray-200 dark:bg-gray-700 w-full relative group">
+<div class="absolute inset-0 bg-cover bg-center opacity-80" data-location="New York to New Jersey map" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuChvfKDO8ZzYB9ViUqR7pxvfH1R0Mg5yVy9nS15Xpdbwl5InvbF1TZWC7CGuYik22-rzbiyyx3_DatUpUi7DvxQ2B5mlxsjwujOolSKdFygCvR5vryP243yozmp-JVpaXmA8KT4WJSUXOFX7bXWNTbaNhTsSLt9SKi0YBRhTxtK5dmt_Qs-urjx_jOUSv_bD1MVDAAot-1rcJIdQD2v0QqXlg7wmYg899NkzrpE0St3SqtatUnm7Pfwy2-7mo7BCw1gtKyENKiLqaY");'></div>
+<!-- Map Markers Visual -->
+<div class="absolute top-1/2 left-1/4 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center">
+<span class="material-symbols-outlined text-red-500 drop-shadow-md">location_on</span>
+<span class="text-[10px] font-bold bg-white px-1 rounded shadow text-black">NY</span>
+</div>
+<div class="absolute top-1/2 left-1/4 ml-2 w-1/2 border-t-2 border-dashed border-primary h-0 -translate-y-1/2"></div>
+<div class="absolute top-1/2 right-1/4 -translate-y-1/2 translate-x-1/2 flex flex-col items-center">
+<span class="material-symbols-outlined text-primary drop-shadow-md">location_on</span>
+<span class="text-[10px] font-bold bg-white px-1 rounded shadow text-black">NJ</span>
+</div>
+</div>
+<div class="p-5 flex flex-col gap-4">
+<!-- Stats Grid -->
+<div class="grid grid-cols-2 gap-3">
+<div class="p-3 bg-background-light dark:bg-gray-900 rounded-lg">
+<p class="text-xs text-text-secondary mb-1">Total Items</p>
+<p class="text-lg font-bold text-text-main dark:text-white">700</p>
+</div>
+<div class="p-3 bg-background-light dark:bg-gray-900 rounded-lg">
+<p class="text-xs text-text-secondary mb-1">Est. Weight</p>
+<p class="text-lg font-bold text-text-main dark:text-white">520 <span class="text-sm font-normal text-text-secondary">kg</span></p>
+</div>
+<div class="p-3 bg-background-light dark:bg-gray-900 rounded-lg col-span-2 flex items-center justify-between">
+<div>
+<p class="text-xs text-text-secondary mb-1">Total Volume</p>
+<p class="text-lg font-bold text-text-main dark:text-white">12.5 <span class="text-sm font-normal text-text-secondary">m³</span></p>
+</div>
+<span class="material-symbols-outlined text-text-secondary text-3xl opacity-20">inventory_2</span>
+</div>
+</div>
+<!-- Item List Preview -->
+<div class="flex flex-col gap-2 pt-2">
+<p class="text-xs font-bold text-text-secondary uppercase tracking-wider">Manifest Preview</p>
+<div class="flex justify-between text-sm">
+<span class="text-text-main dark:text-gray-300">Industrial Bearings</span>
+<span class="font-medium">x500</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-text-main dark:text-gray-300">Shipping Box (XL)</span>
+<span class="font-medium">x200</span>
+</div>
+</div>
+<div class="h-px bg-border-color dark:bg-gray-700 my-1"></div>
+<div class="flex justify-between items-center">
+<span class="text-sm text-text-secondary">Est. Cost</span>
+<span class="text-xl font-bold text-text-main dark:text-white">--</span>
+</div>
+<button class="w-full py-3 rounded-lg bg-gray-200 dark:bg-gray-700 text-gray-500 font-bold cursor-not-allowed mt-2" disabled="">
+                                        Initiate Transfer
+                                    </button>
+<p class="text-xs text-center text-text-secondary">Complete all steps to initiate</p>
+</div>
+</div>
+<!-- Help Card -->
+<div class="bg-blue-50 dark:bg-blue-900/10 p-4 rounded-xl border border-blue-100 dark:border-blue-900/30">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-primary">info</span>
+<div class="text-sm text-blue-900 dark:text-blue-200">
+<p class="font-bold mb-1">Need Approval?</p>
+<p class="opacity-80 leading-relaxed">Transfers over 500kg require manager approval before logistics can be scheduled.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

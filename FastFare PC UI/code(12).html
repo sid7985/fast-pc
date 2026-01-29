@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inbound Stock Management - Warehouse OS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec7f13",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#181411] overflow-x-hidden min-h-screen flex flex-col">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#e6e0db] bg-white px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-[#181411]">
+<div class="size-8 text-primary">
+<span class="material-symbols-outlined text-4xl">inventory_2</span>
+</div>
+<h2 class="text-[#181411] text-lg font-bold leading-tight tracking-[-0.015em]">Warehouse OS</h2>
+</div>
+<label class="flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-[#897561] flex border-none bg-[#f4f2f0] items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined text-[24px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#181411] focus:outline-0 focus:ring-0 border-none bg-[#f4f2f0] focus:border-none h-full placeholder:text-[#897561] px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="Search ASN or SKU" value=""/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<nav class="flex items-center gap-9 hidden lg:flex">
+<a class="text-[#897561] hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Dashboard</a>
+<a class="text-[#897561] hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Inventory</a>
+<a class="text-primary text-sm font-bold leading-normal" href="#">Inbound</a>
+<a class="text-[#897561] hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Outbound</a>
+<a class="text-[#897561] hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Reports</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="relative text-[#181411] hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 size-2 bg-red-500 rounded-full border-2 border-white"></span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-[#e6e0db]" data-alt="User profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCW7u42IZtJGL-P5LeJnpR569xUmVKLoR4VBnmpQ1dRIosCYrVovM4SfeGkeuDsXnapIAhLXiG6sq--aIb09mY_Wj0XEqA2i6B-lZ-8JqE-wgMJoVbZuOM2HmkHU7ZXfLvXBVJQo2CeMs1v4zuBlco2viQYY06FbJTQpg48jeo-Klydfjinu2nKiIN4Qz-w9HKfV1zeHVlUh5b2iMyuAL1yMs5wLuhbFiuNmP3WR3iUtk0z1qnRKxDweHfldacno4dlKttCCMvY55E");'></div>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col px-6 py-8 max-w-[1600px] mx-auto w-full gap-6">
+<!-- Header & Stats Section -->
+<section class="flex flex-col gap-6">
+<div class="flex flex-wrap justify-between items-end gap-4">
+<div class="flex min-w-72 flex-col gap-2">
+<h1 class="text-[#181411] text-4xl font-black leading-tight tracking-[-0.033em]">Inbound Shipments</h1>
+<p class="text-[#897561] text-base font-normal leading-normal max-w-2xl">Manage incoming stock, track expected deliveries, and process receipts. Scan barcodes to quickly find ASNs.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center gap-2 rounded-lg h-10 px-4 bg-white border border-[#e6e0db] text-[#181411] text-sm font-bold shadow-sm hover:bg-gray-50 transition-colors">
+<span class="material-symbols-outlined text-[20px]">print</span>
+<span>Print Manifest</span>
+</button>
+<button class="flex items-center justify-center gap-2 rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold shadow-md hover:bg-orange-600 transition-colors">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Create ASN</span>
+</button>
+</div>
+</div>
+<!-- Stats Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="flex flex-col gap-2 rounded-xl p-5 bg-white border border-[#e6e0db] shadow-sm relative overflow-hidden group">
+<div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary">local_shipping</span>
+</div>
+<p class="text-[#897561] text-sm font-semibold uppercase tracking-wider">Expected Today</p>
+<p class="text-[#181411] text-3xl font-bold leading-tight">12 <span class="text-lg font-medium text-[#897561]">Shipments</span></p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-5 bg-white border border-[#e6e0db] shadow-sm relative overflow-hidden group">
+<div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-blue-500">fact_check</span>
+</div>
+<p class="text-[#897561] text-sm font-semibold uppercase tracking-wider">Pending QC</p>
+<p class="text-[#181411] text-3xl font-bold leading-tight">450 <span class="text-lg font-medium text-[#897561]">Units</span></p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-5 bg-white border border-[#e6e0db] shadow-sm relative overflow-hidden group">
+<div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-red-500">warning</span>
+</div>
+<p class="text-[#897561] text-sm font-semibold uppercase tracking-wider">Late Arrivals</p>
+<p class="text-[#181411] text-3xl font-bold leading-tight">3 <span class="text-lg font-medium text-[#897561]">Shipments</span></p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-5 bg-white border border-[#e6e0db] shadow-sm relative overflow-hidden group">
+<div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-green-500">task_alt</span>
+</div>
+<p class="text-[#897561] text-sm font-semibold uppercase tracking-wider">Completed Today</p>
+<p class="text-[#181411] text-3xl font-bold leading-tight">8 <span class="text-lg font-medium text-[#897561]">Shipments</span></p>
+</div>
+</div>
+</section>
+<!-- Main Workspace (Table + Panel) -->
+<div class="flex flex-col lg:flex-row gap-6 h-full min-h-[600px]">
+<!-- Left Side: Table & Filters -->
+<div class="flex-1 flex flex-col gap-4 min-w-0">
+<!-- Toolbar -->
+<div class="flex flex-col sm:flex-row gap-4 justify-between items-center bg-white p-3 rounded-lg border border-[#e6e0db] shadow-sm">
+<div class="flex items-center gap-2 overflow-x-auto max-w-full pb-1 sm:pb-0 no-scrollbar">
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#181411] text-white px-3 transition-colors">
+<span class="text-sm font-medium">All Shipments</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#f4f2f0] hover:bg-[#e6e0db] px-3 transition-colors">
+<span class="text-[#181411] text-sm font-medium">Expected Today</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#f4f2f0] hover:bg-[#e6e0db] px-3 transition-colors">
+<span class="text-[#181411] text-sm font-medium">In Transit</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#f4f2f0] hover:bg-[#e6e0db] px-3 transition-colors">
+<span class="text-[#181411] text-sm font-medium">Partial Received</span>
+</button>
+</div>
+<div class="relative w-full sm:w-64">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-[#897561]">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</span>
+<input class="w-full h-9 rounded-lg border border-[#e6e0db] bg-[#f4f2f0] pl-10 pr-4 text-sm focus:border-primary focus:ring-0" placeholder="Filter list..." type="text"/>
+</div>
+</div>
+<!-- Table Container -->
+<div class="bg-white rounded-lg border border-[#e6e0db] shadow-sm flex-1 overflow-hidden flex flex-col">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm whitespace-nowrap">
+<thead class="bg-[#f8f7f6] border-b border-[#e6e0db]">
+<tr>
+<th class="px-6 py-4 font-semibold text-[#897561]">ASN Number</th>
+<th class="px-6 py-4 font-semibold text-[#897561]">Vendor</th>
+<th class="px-6 py-4 font-semibold text-[#897561]">Expected Date</th>
+<th class="px-6 py-4 font-semibold text-[#897561]">Items / Qty</th>
+<th class="px-6 py-4 font-semibold text-[#897561]">Status</th>
+<th class="px-6 py-4 font-semibold text-[#897561] text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#e6e0db]">
+<!-- Active Row -->
+<tr class="bg-orange-50/50 border-l-4 border-l-primary cursor-pointer hover:bg-orange-50 transition-colors">
+<td class="px-6 py-4 font-medium text-[#181411]">ASN-8821</td>
+<td class="px-6 py-4 text-[#181411]">Nike Supply Co.</td>
+<td class="px-6 py-4 text-[#181411]">Oct 24, 2023</td>
+<td class="px-6 py-4 text-[#181411]">
+<div class="flex flex-col gap-1">
+<span>500 Units</span>
+<span class="text-xs text-[#897561]">5 SKUs</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 rounded-full bg-blue-100 px-2.5 py-1 text-xs font-semibold text-blue-800">
+<span class="size-1.5 rounded-full bg-blue-600"></span>
+                                            In Transit
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary font-semibold text-sm hover:underline">Viewing</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-gray-50 transition-colors cursor-pointer">
+<td class="px-6 py-4 font-medium text-[#181411]">ASN-8822</td>
+<td class="px-6 py-4 text-[#181411]">Adidas Logistics</td>
+<td class="px-6 py-4 text-[#181411]">Oct 22, 2023</td>
+<td class="px-6 py-4 text-[#181411]">
+<div class="flex flex-col gap-1">
+<span>120 Units</span>
+<span class="text-xs text-[#897561]">2 SKUs</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 rounded-full bg-orange-100 px-2.5 py-1 text-xs font-semibold text-orange-800">
+<span class="size-1.5 rounded-full bg-orange-600"></span>
+                                            Partial Received
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-[#897561] font-semibold text-sm hover:text-primary">Resume</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-gray-50 transition-colors cursor-pointer">
+<td class="px-6 py-4 font-medium text-[#181411]">ASN-8823</td>
+<td class="px-6 py-4 text-[#181411]">Global Tech Parts</td>
+<td class="px-6 py-4 text-[#181411]">Oct 25, 2023</td>
+<td class="px-6 py-4 text-[#181411]">
+<div class="flex flex-col gap-1">
+<span>1,200 Units</span>
+<span class="text-xs text-[#897561]">12 SKUs</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 rounded-full bg-green-100 px-2.5 py-1 text-xs font-semibold text-green-800">
+<span class="size-1.5 rounded-full bg-green-600"></span>
+                                            Completed
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-[#897561] font-semibold text-sm hover:text-primary">Details</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-gray-50 transition-colors cursor-pointer">
+<td class="px-6 py-4 font-medium text-[#181411]">ASN-8824</td>
+<td class="px-6 py-4 text-[#181411]">Puma Sports</td>
+<td class="px-6 py-4 text-[#181411]">Oct 24, 2023</td>
+<td class="px-6 py-4 text-[#181411]">
+<div class="flex flex-col gap-1">
+<span>350 Units</span>
+<span class="text-xs text-[#897561]">3 SKUs</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 rounded-full bg-gray-100 px-2.5 py-1 text-xs font-semibold text-gray-800">
+<span class="size-1.5 rounded-full bg-gray-600"></span>
+                                            Scheduled
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-[#897561] font-semibold text-sm hover:text-primary">Receive</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-gray-50 transition-colors cursor-pointer">
+<td class="px-6 py-4 font-medium text-[#181411]">ASN-8825</td>
+<td class="px-6 py-4 text-[#181411]">Under Armour</td>
+<td class="px-6 py-4 text-red-600 font-medium">Oct 21, 2023</td>
+<td class="px-6 py-4 text-[#181411]">
+<div class="flex flex-col gap-1">
+<span>200 Units</span>
+<span class="text-xs text-[#897561]">4 SKUs</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 rounded-full bg-red-100 px-2.5 py-1 text-xs font-semibold text-red-800">
+<span class="size-1.5 rounded-full bg-red-600"></span>
+                                            Late
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-[#897561] font-semibold text-sm hover:text-primary">Receive</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-4 border-t border-[#e6e0db] bg-[#f8f7f6] flex items-center justify-between">
+<span class="text-sm text-[#897561]">Showing 1-5 of 45 results</span>
+<div class="flex gap-2">
+<button class="size-8 flex items-center justify-center rounded border border-[#e6e0db] bg-white text-[#897561] hover:bg-gray-50 disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="size-8 flex items-center justify-center rounded border border-[#e6e0db] bg-white text-[#897561] hover:bg-gray-50">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Side: Receive Stock Panel (Drawer Simulation) -->
+<div class="w-full lg:w-[420px] shrink-0 flex flex-col bg-white rounded-lg border border-[#e6e0db] shadow-lg overflow-hidden h-fit sticky top-24">
+<div class="bg-primary/5 p-5 border-b border-[#e6e0db] flex justify-between items-start">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<h3 class="text-lg font-bold text-[#181411]">Receiving Stock</h3>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-primary text-white">ACTIVE</span>
+</div>
+<p class="text-sm text-[#897561]">ASN-8821 • Nike Supply Co.</p>
+</div>
+<button class="text-[#897561] hover:text-[#181411]">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-5 flex flex-col gap-6 overflow-y-auto max-h-[calc(100vh-300px)]">
+<!-- Progress -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between text-sm">
+<span class="font-medium text-[#181411]">Progress</span>
+<span class="text-[#897561]">150 / 500 Received</span>
+</div>
+<div class="h-2 w-full bg-[#f4f2f0] rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[30%] rounded-full"></div>
+</div>
+</div>
+<!-- Scan Input -->
+<label class="flex flex-col gap-1">
+<span class="text-xs font-semibold text-[#897561] uppercase tracking-wider">Quick Scan</span>
+<div class="flex w-full items-stretch rounded-lg h-12 border border-[#e6e0db] focus-within:border-primary focus-within:ring-1 focus-within:ring-primary overflow-hidden">
+<div class="text-[#897561] flex bg-[#f8f7f6] items-center justify-center px-3 border-r border-[#e6e0db]">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+</div>
+<input autofocus="" class="flex-1 border-none focus:ring-0 px-3 text-[#181411] placeholder:text-[#897561]" placeholder="Scan item barcode..."/>
+</div>
+</label>
+<hr class="border-[#e6e0db]"/>
+<!-- Current Item Card -->
+<div class="flex flex-col gap-4 bg-[#f8f7f6] p-4 rounded-lg border border-[#e6e0db]">
+<div class="flex gap-4">
+<div class="size-16 rounded-md bg-white border border-[#e6e0db] p-1 shrink-0">
+<img class="size-full object-contain mix-blend-multiply" data-alt="Red Nike Sneaker product image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFiCzUpsz5DYJY5-Cyy1dbIiyYFTyu8kBIkeEw_Rf6pAU3ioc0Rl-PHK6SGUR-UibopNCrCPhfkYKB6-IumSfLmPar6d1rjPxRhZ04DlH37r8w-5q0P0c40GWrLWk87kyV_fyKVwgAv8Y2hBnQauDSoUVulj00DRprQ0mZRQrIVbvpG4dejZ_fI0pI5eK4HHIU0TpIDdQ7b6lzDD-k8mXGSqydpNKNq3_B3MnrXSsEBYbk2DcKX-UzFukoLhy-ddndwA8_1DaSnyU"/>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-bold text-[#181411]">Nike Air Max 90 - Red</p>
+<p class="text-xs text-[#897561]">SKU: NK-AM90-RD-09</p>
+<p class="text-xs text-[#897561] mt-1">Expected: <span class="font-bold text-[#181411]">50</span> units</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<label class="flex flex-col gap-1.5">
+<span class="text-xs font-medium text-[#181411]">Received Qty</span>
+<input class="form-input rounded-lg border-[#e6e0db] bg-white text-[#181411] h-10 px-3 focus:border-primary focus:ring-primary text-center font-bold" type="number" value="10"/>
+</label>
+<label class="flex flex-col gap-1.5">
+<span class="text-xs font-medium text-red-600">QC Failed</span>
+<input class="form-input rounded-lg border-[#e6e0db] bg-white text-red-600 h-10 px-3 focus:border-red-500 focus:ring-red-500 text-center font-bold" type="number" value="0"/>
+</label>
+</div>
+<div class="flex gap-2 mt-1">
+<button class="flex-1 bg-white border border-[#e6e0db] hover:bg-gray-50 text-[#181411] text-sm font-medium h-9 rounded shadow-sm">Skip</button>
+<button class="flex-1 bg-[#181411] text-white text-sm font-medium h-9 rounded shadow-sm hover:bg-black">Log Item</button>
+</div>
+</div>
+<!-- Upcoming List -->
+<div class="flex flex-col gap-2">
+<p class="text-xs font-semibold text-[#897561] uppercase tracking-wider">Next Items</p>
+<!-- Item Row -->
+<div class="flex items-center gap-3 p-2 rounded hover:bg-[#f8f7f6] cursor-pointer group">
+<div class="size-10 rounded bg-white border border-[#e6e0db] p-1 shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-gray-400">image</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-medium text-[#181411] truncate group-hover:text-primary">Nike Tech Fleece Hoodie</p>
+<p class="text-xs text-[#897561]">Exp: 100 units</p>
+</div>
+<div class="shrink-0 text-[#897561]">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</div>
+</div>
+<!-- Item Row -->
+<div class="flex items-center gap-3 p-2 rounded hover:bg-[#f8f7f6] cursor-pointer group">
+<div class="size-10 rounded bg-white border border-[#e6e0db] p-1 shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-gray-400">image</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-medium text-[#181411] truncate group-hover:text-primary">Nike Running Socks (3pk)</p>
+<p class="text-xs text-[#897561]">Exp: 350 units</p>
+</div>
+<div class="shrink-0 text-[#897561]">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<div class="p-5 border-t border-[#e6e0db] bg-[#f8f7f6] mt-auto">
+<button class="w-full flex items-center justify-center gap-2 rounded-lg h-12 bg-primary text-white text-base font-bold shadow hover:bg-orange-600 transition-colors">
+<span>Complete Receipt</span>
+<span class="material-symbols-outlined">check_circle</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

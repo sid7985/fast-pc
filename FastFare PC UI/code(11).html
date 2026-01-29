@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WMS Fulfillment Queue</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#1e293b",
+                        "card-dark": "#283039",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Scrollbar for Kanban */
+        .kanban-container::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+        .kanban-container::-webkit-scrollbar-track {
+            background: #111418;
+        }
+        .kanban-container::-webkit-scrollbar-thumb {
+            background: #3b4754;
+            border-radius: 4px;
+        }
+        .kanban-container::-webkit-scrollbar-thumb:hover {
+            background: #4b5563;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-hidden h-screen flex flex-col">
+<div class="flex h-full w-full overflow-hidden">
+<!-- Sidebar -->
+<aside class="hidden md:flex flex-col w-64 bg-[#111418] border-r border-[#283039] h-full shrink-0">
+<div class="flex flex-col h-full justify-between p-4">
+<div class="flex flex-col gap-6">
+<div class="flex flex-col px-2">
+<h1 class="text-white text-xl font-bold leading-normal flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">warehouse</span>
+                            WMS Pro
+                        </h1>
+<p class="text-[#9dabb9] text-sm font-normal leading-normal mt-1">Warehouse A - Zone 4</p>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#9dabb9] hover:bg-[#283039] hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/20 text-primary" href="#">
+<span class="material-symbols-outlined fill-1">package_2</span>
+<span class="text-sm font-medium">Fulfillment</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#9dabb9] hover:bg-[#283039] hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">view_list</span>
+<span class="text-sm font-medium">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#9dabb9] hover:bg-[#283039] hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#9dabb9] hover:bg-[#283039] hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+</div>
+<div class="flex items-center gap-3 px-3 py-3 rounded-lg bg-[#283039] mt-auto">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 shrink-0" data-alt="User profile picture of warehouse manager" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCtJm2CGETUggDE6ejLweUa2Ia7cTaCjJEBtjSEce9uIWcGbzDJQhBuLCNOChPQ0ZG7LVdopC_M4tcVtgy28pgym3EGiX3ba8wCvz2y1YAAFxgyLQK8cXl3d_srAm2EsJuzQedqAVIdJMTuvx8zZqhydzfAME6hB3sbhiegHu4MKARygzuKA_NN_l8z1mjHaL4gjtL4SR54di-_VNh94JEqUV7S1QaGgD1is_oy3UVdoDO1p91eSi4lDtELQ6eGXwFH_o6Wi9FfHmg");'></div>
+<div class="flex flex-col overflow-hidden">
+<p class="text-white text-sm font-medium truncate">Marcus Chen</p>
+<p class="text-[#9dabb9] text-xs truncate">Shift Supervisor</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full min-w-0 overflow-hidden bg-background-light dark:bg-background-dark relative">
+<!-- Top Header -->
+<header class="flex items-center justify-between border-b border-[#283039] bg-[#111418] px-6 py-3 shrink-0">
+<div class="flex items-center gap-6 flex-1">
+<div class="flex items-center gap-3 text-white">
+<button class="md:hidden text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Fulfillment Queue</h2>
+<span class="px-2 py-0.5 rounded text-xs font-bold bg-[#283039] text-[#9dabb9] border border-[#3b4754]">ZONE A</span>
+</div>
+<!-- Search Bar -->
+<div class="hidden lg:flex max-w-md w-full">
+<div class="flex w-full items-center rounded-lg bg-[#283039] h-10 border border-transparent focus-within:border-primary/50 transition-colors">
+<div class="pl-3 text-[#9dabb9] flex items-center justify-center">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="w-full bg-transparent border-none text-white placeholder:text-[#9dabb9] focus:ring-0 text-sm" placeholder="Scan Order ID or Search SKU..."/>
+<div class="pr-2">
+<span class="text-[10px] font-bold text-[#9dabb9] border border-[#3b4754] rounded px-1.5 py-0.5">CMD+K</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<button class="size-10 flex items-center justify-center rounded-lg hover:bg-[#283039] text-[#9dabb9] hover:text-white transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-primary rounded-full border border-[#111418]"></span>
+</button>
+<button class="hidden sm:flex h-10 px-4 items-center justify-center rounded-lg bg-primary hover:bg-blue-600 text-white gap-2 text-sm font-bold transition-colors shadow-[0_0_15px_rgba(19,127,236,0.3)]">
+<span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+<span>Open Scanner</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="flex flex-col h-full overflow-hidden">
+<!-- Stats & Filters Bar -->
+<div class="flex flex-col shrink-0 px-6 py-4 gap-4 bg-[#111418]/50 border-b border-[#283039]">
+<!-- KPI Cards -->
+<div class="flex flex-wrap gap-4">
+<div class="flex items-center gap-4 rounded-lg px-4 py-3 bg-[#1e293b] border border-[#3b4754] min-w-[200px] flex-1">
+<div class="size-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">conveyor_belt</span>
+</div>
+<div>
+<p class="text-[#9dabb9] text-xs font-medium uppercase tracking-wider">Zone Capacity</p>
+<div class="flex items-baseline gap-2">
+<p class="text-white text-xl font-bold">85%</p>
+<p class="text-emerald-500 text-xs font-medium flex items-center"><span class="material-symbols-outlined text-[14px]">trending_up</span> +2%</p>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 rounded-lg px-4 py-3 bg-[#1e293b] border border-[#3b4754] min-w-[200px] flex-1">
+<div class="size-10 rounded-full bg-orange-500/20 flex items-center justify-center text-orange-500">
+<span class="material-symbols-outlined">person_apron</span>
+</div>
+<div>
+<p class="text-[#9dabb9] text-xs font-medium uppercase tracking-wider">Active Pickers</p>
+<div class="flex items-baseline gap-2">
+<p class="text-white text-xl font-bold">12</p>
+<p class="text-[#9dabb9] text-xs font-medium">/ 15 scheduled</p>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 rounded-lg px-4 py-3 bg-[#1e293b] border border-[#3b4754] min-w-[200px] flex-1">
+<div class="size-10 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-500">
+<span class="material-symbols-outlined">checklist</span>
+</div>
+<div>
+<p class="text-[#9dabb9] text-xs font-medium uppercase tracking-wider">Pending Orders</p>
+<div class="flex items-baseline gap-2">
+<p class="text-white text-xl font-bold">45</p>
+<p class="text-orange-500 text-xs font-medium">3 Expedited</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Filters -->
+<div class="flex items-center justify-between gap-4 mt-2">
+<div class="flex items-center gap-3 overflow-x-auto pb-1 no-scrollbar">
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#283039] pl-3 pr-2 border border-[#3b4754] hover:border-primary transition-colors">
+<p class="text-white text-sm font-medium">Carrier: All</p>
+<span class="material-symbols-outlined text-white text-[18px]">arrow_drop_down</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#283039] pl-3 pr-2 border border-[#3b4754] hover:border-primary transition-colors">
+<p class="text-white text-sm font-medium">Urgency: High Priority</p>
+<span class="material-symbols-outlined text-white text-[18px]">arrow_drop_down</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#283039] pl-3 pr-2 border border-[#3b4754] hover:border-primary transition-colors">
+<p class="text-white text-sm font-medium">SKU Type: Electronics</p>
+<span class="material-symbols-outlined text-white text-[18px]">arrow_drop_down</span>
+</button>
+</div>
+<div class="flex gap-2 text-[#9dabb9] text-sm">
+<button class="hover:text-white"><span class="material-symbols-outlined">filter_list</span></button>
+<button class="hover:text-white"><span class="material-symbols-outlined">sort</span></button>
+</div>
+</div>
+</div>
+<!-- Kanban Board -->
+<div class="flex-1 overflow-x-auto overflow-y-hidden p-6 kanban-container">
+<div class="flex h-full gap-6 min-w-max">
+<!-- Column 1: To Pick -->
+<div class="flex flex-col w-[340px] h-full bg-[#1e293b] rounded-xl border border-[#283039] flex-shrink-0">
+<div class="p-4 border-b border-[#283039] flex items-center justify-between sticky top-0 bg-[#1e293b] rounded-t-xl z-10">
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-white"></div>
+<h3 class="text-white font-bold text-base">To Pick</h3>
+<span class="bg-[#283039] text-[#9dabb9] text-xs font-bold px-2 py-0.5 rounded-full">12</span>
+</div>
+<button class="text-[#9dabb9] hover:text-white"><span class="material-symbols-outlined text-[20px]">more_horiz</span></button>
+</div>
+<div class="flex-1 overflow-y-auto p-3 flex flex-col gap-3 custom-scrollbar">
+<!-- Card 1 (Express) -->
+<div class="bg-[#283039] p-4 rounded-lg shadow-sm border-l-4 border-l-orange-500 hover:ring-1 hover:ring-primary/50 cursor-pointer group transition-all">
+<div class="flex justify-between items-start mb-3">
+<div>
+<p class="text-white font-mono font-bold text-lg">#ORD-9921</p>
+<div class="flex gap-2 mt-1">
+<span class="bg-orange-500/20 text-orange-500 text-[10px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wide">Express</span>
+<span class="text-[#9dabb9] text-xs flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">schedule</span> 24m elapsed</span>
+</div>
+</div>
+<div class="bg-center bg-no-repeat bg-cover rounded size-8 border border-[#3b4754]" data-alt="Product thumbnail of wireless headphones" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDNK9pyw6ILqd1cCgiztubtLgMkO7ei2aUENsqQBx2Ggh36hcT-dJdUau9NIe4XQCEpPewthK6wMoWVR8KFoImL_B6_Z5kp-OE5n8U-e6_uSyndOAnjOOf7O56riaUX03B0RC4BdByBVsarKtTaZ32YWY6aCHdo4ZsbcnNAKJOMXLtSS-AVWxkkd4fe2yTxRdJlknuwnFgGxMUsWmkZKRVYbAHRUUmqahAwTgOdk4CuHHMqW9TO5GPcfp0xDxav3Ez7aprMOqQEOCA");'></div>
+</div>
+<div class="mb-4">
+<ul class="text-sm text-[#ccd6e0] space-y-1">
+<li class="flex items-center justify-between">
+<span>Wireless Headphones</span>
+<span class="text-[#9dabb9]">x2</span>
+</li>
+<li class="flex items-center justify-between">
+<span>USB-C Cable 2m</span>
+<span class="text-[#9dabb9]">x1</span>
+</li>
+</ul>
+<p class="text-xs text-[#9dabb9] mt-1 italic">+ 3 more items</p>
+</div>
+<button class="w-full h-9 rounded bg-primary hover:bg-blue-600 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+<span>Start Picking</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<!-- Card 2 -->
+<div class="bg-[#283039] p-4 rounded-lg shadow-sm border border-transparent hover:border-[#3b4754] cursor-pointer group transition-all">
+<div class="flex justify-between items-start mb-3">
+<div>
+<p class="text-white font-mono font-bold text-lg">#ORD-9918</p>
+<div class="flex gap-2 mt-1">
+<span class="bg-[#3b4754] text-[#9dabb9] text-[10px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wide">Standard</span>
+<span class="text-[#9dabb9] text-xs flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">schedule</span> 1h 12m</span>
+</div>
+</div>
+<div class="bg-center bg-no-repeat bg-cover rounded size-8 border border-[#3b4754]" data-alt="Product thumbnail of mechanical keyboard" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCb3qECiZuzgDK5auHxKAHqC_rNg5LVNCIA6gj1QMgf5S6MEP21EDwj1uvh2cJaunlMHhDpnZ_Ra2ued0VGy9U72XvNz9d5zZVU8vWe5RgB28ouxhxf8rxny_prZVcc68seeYv6u39z92rV27g6jWKq1ID6h5ihDnBSz-emUrtrP5wjH7ScIWEklZS3uoDz42grpGCQZXSytjvhkb5Ohv8jEPt-0_9nchCAclclG-jbZkvIY6XNc3g_rEtR8jjqA2RDiJErY4G3zOw");'></div>
+</div>
+<div class="mb-3">
+<ul class="text-sm text-[#ccd6e0] space-y-1">
+<li class="flex items-center justify-between">
+<span>Mech Keyboard K2</span>
+<span class="text-[#9dabb9]">x1</span>
+</li>
+</ul>
+</div>
+<button class="w-full h-9 rounded bg-[#3b4754] group-hover:bg-primary group-hover:text-white text-[#ccd6e0] font-bold text-sm transition-colors">
+                                        Start Picking
+                                    </button>
+</div>
+<!-- Card 3 -->
+<div class="bg-[#283039] p-4 rounded-lg shadow-sm border border-transparent hover:border-[#3b4754] cursor-pointer group transition-all opacity-80 hover:opacity-100">
+<div class="flex justify-between items-start mb-3">
+<div>
+<p class="text-white font-mono font-bold text-lg">#ORD-9915</p>
+<div class="flex gap-2 mt-1">
+<span class="bg-[#3b4754] text-[#9dabb9] text-[10px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wide">Standard</span>
+</div>
+</div>
+</div>
+<div class="text-xs text-[#9dabb9]">Waiting for restock (Zone B)</div>
+</div>
+</div>
+</div>
+<!-- Column 2: Picking (Active) -->
+<div class="flex flex-col w-[340px] h-full bg-[#1e293b] rounded-xl border border-[#283039] flex-shrink-0">
+<div class="p-4 border-b border-[#283039] flex items-center justify-between sticky top-0 bg-[#1e293b] rounded-t-xl z-10">
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-primary animate-pulse"></div>
+<h3 class="text-white font-bold text-base text-primary">Picking</h3>
+<span class="bg-primary/20 text-primary text-xs font-bold px-2 py-0.5 rounded-full">4</span>
+</div>
+<button class="text-[#9dabb9] hover:text-white"><span class="material-symbols-outlined text-[20px]">more_horiz</span></button>
+</div>
+<div class="flex-1 overflow-y-auto p-3 flex flex-col gap-3">
+<!-- Active Card -->
+<div class="bg-[#283039] p-4 rounded-lg shadow-sm border border-primary/30 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2 opacity-10">
+<span class="material-symbols-outlined text-6xl">shopping_cart_checkout</span>
+</div>
+<div class="flex justify-between items-start mb-3 relative z-10">
+<div>
+<p class="text-white font-mono font-bold text-lg">#ORD-8820</p>
+<p class="text-primary text-xs font-bold mt-1">IN PROGRESS</p>
+</div>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-8 ring-2 ring-[#1e293b]" data-alt="Picker avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCxxAxu3aAPu_TLdZQKDElJQbjQ-TFiDJLsUIRF2PhdUucIqCExHlGW3lUtp4Su-_IbExgHIvvDn8BEVma7RFfctuz2RB0vKl_UWzs2ARCsQoFlyJ-j4ZlSqYTmudd5E8bahJlCnzDv5UIamfarwGpjIpJt5NDjkYSYynsqAGXvSh97wx80Xg6SbyVHVcAQZ6avqgulKVsJclOzh975ygPpPTn-NSeSIQ7tpuX1Bx6rOu_UVPovdhbU4KTQRnMtoRdtMLajv9syC7E");'></div>
+</div>
+<div class="bg-[#1e293b] rounded p-2 mb-3 border border-[#3b4754]">
+<div class="flex items-center justify-between text-xs text-[#9dabb9] mb-1">
+<span>Progress</span>
+<span>2/5 Items</span>
+</div>
+<div class="w-full bg-[#3b4754] rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 40%"></div>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 h-8 rounded bg-[#3b4754] hover:bg-[#4b5563] text-white text-xs font-bold transition-colors">
+                                            Report Issue
+                                        </button>
+<button class="flex-1 h-8 rounded bg-primary/20 hover:bg-primary/30 text-primary text-xs font-bold transition-colors">
+                                            View Scanner
+                                        </button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-[#283039] p-4 rounded-lg shadow-sm border border-transparent opacity-75">
+<div class="flex justify-between items-start mb-3">
+<div>
+<p class="text-white font-mono font-bold text-lg">#ORD-8819</p>
+<div class="flex gap-2 mt-1">
+<span class="bg-[#3b4754] text-[#9dabb9] text-[10px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wide">Standard</span>
+</div>
+</div>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-8 grayscale" data-alt="Picker avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAzZfbBAzrcZ3qLZNFTh7lj67NZkURclEaXuf4ODIuKxVGboSHOmQx5OfEnVMJA8f6tuSekJ0UKHyM6Um96TmIaIbh8BWdrgL_YLWbGeABUxpgZdxbKRezriWUOfgr-NvkOMkdYI1N7QZHbB5phtUtI8Z0vO76X4RO_O4WoR4zwiE2F4hHLTb5dXR-9oVLHamSQUVipxCHhzFXROUNxzNyRlZ9axjAiUOR7yUu1SkR9n9Zy-iLMOJbmHhlQxtDtlJ6EGsC--_O_1g4");'></div>
+</div>
+<div class="flex items-center gap-2 text-xs text-[#9dabb9]">
+<span class="material-symbols-outlined text-[14px]">person</span> Assigned to Sarah
+                                    </div>
+</div>
+</div>
+</div>
+<!-- Column 3: To Pack -->
+<div class="flex flex-col w-[340px] h-full bg-[#1e293b] rounded-xl border border-[#283039] flex-shrink-0">
+<div class="p-4 border-b border-[#283039] flex items-center justify-between sticky top-0 bg-[#1e293b] rounded-t-xl z-10">
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-purple-500"></div>
+<h3 class="text-white font-bold text-base">To Pack</h3>
+<span class="bg-[#283039] text-[#9dabb9] text-xs font-bold px-2 py-0.5 rounded-full">8</span>
+</div>
+<button class="text-[#9dabb9] hover:text-white"><span class="material-symbols-outlined text-[20px]">more_horiz</span></button>
+</div>
+<div class="flex-1 overflow-y-auto p-3 flex flex-col gap-3">
+<!-- Card 1 -->
+<div class="bg-[#283039] p-4 rounded-lg shadow-sm border border-transparent hover:border-[#3b4754] group">
+<div class="flex justify-between items-start mb-2">
+<p class="text-white font-mono font-bold text-lg">#ORD-7742</p>
+<span class="bg-emerald-500/10 text-emerald-500 text-[10px] font-bold px-1.5 py-0.5 rounded border border-emerald-500/20">PICKED</span>
+</div>
+<p class="text-xs text-[#9dabb9] mb-3">Bin location: <span class="text-white font-mono">A-12-04</span></p>
+<div class="grid grid-cols-3 gap-2 mb-3">
+<div class="bg-center bg-no-repeat bg-cover rounded aspect-square border border-[#3b4754]" data-alt="Packaged item" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDiNd6wRJbKPET12yojXzg1HgTGUwaScwC92MNsuWRhsmgzvdfLYIdZN3e_h6ePl-ZAanUzNlJHhrCb-n_3BxkZSF7mEf3oHNTaCcJDXW1eEFvyiWtig88PmhmHxwZhUsa7dhPSDSgYyEIU2IN7eMQ3ohpFlgAkrhPORZXlpOJ_8OzKyM7nc7FKq-nyTmbUcEm4lNO7Wmfvo7xTYPIuLfsk9NV06QDfEPRRwHuLSMkfeeY9MdUZ0sjrmCafoFb5M0_6bmGiWf54Oyc");'></div>
+<div class="bg-center bg-no-repeat bg-cover rounded aspect-square border border-[#3b4754]" data-alt="Packaged item" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA6lN2w9mp0pWxSdiEPLzX_63Ucsus_qOAiS2WRW_d_0afNKwzNfkTfF8FNVltC27JsGkCj2FKDJFnxLRqH8z-sDnXAy9Uwk8NWc-BS3867gj89PmAqAKx5Y966228XSjnpJkNh7lasRgAvmMKtwAPf_Ti54fIJxBDy3HrCXX1vKRBhXUDTcw3LfPpoOF8_S9KiB9gKJEx1QnoiS2KzXRcTasMpiyPqV2dbTxw-D9BFpL3hJI5I1fLBjdzXNRh9XjiLtxtaf0NQwjY");'></div>
+<div class="flex items-center justify-center rounded bg-[#111418] border border-[#3b4754] text-[#9dabb9] text-xs font-bold">+1</div>
+</div>
+<button class="w-full h-9 rounded bg-[#3b4754] hover:bg-purple-600 hover:text-white text-[#ccd6e0] font-bold text-sm transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+                                        Verify &amp; Pack
+                                    </button>
+</div>
+</div>
+</div>
+<!-- Column 4: Ready to Ship -->
+<div class="flex flex-col w-[340px] h-full bg-[#1e293b] rounded-xl border border-[#283039] flex-shrink-0 opacity-80 hover:opacity-100 transition-opacity">
+<div class="p-4 border-b border-[#283039] flex items-center justify-between sticky top-0 bg-[#1e293b] rounded-t-xl z-10">
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-emerald-500"></div>
+<h3 class="text-white font-bold text-base">Ready to Ship</h3>
+<span class="bg-[#283039] text-[#9dabb9] text-xs font-bold px-2 py-0.5 rounded-full">23</span>
+</div>
+<button class="text-[#9dabb9] hover:text-white"><span class="material-symbols-outlined text-[20px]">more_horiz</span></button>
+</div>
+<div class="flex-1 overflow-y-auto p-3 flex flex-col gap-3">
+<!-- Card 1 -->
+<div class="bg-[#283039] p-4 rounded-lg shadow-sm border border-emerald-500/20 flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<p class="text-white font-mono font-bold">#ORD-6612</p>
+<span class="material-symbols-outlined text-emerald-500">check_circle</span>
+</div>
+<div class="flex items-center gap-2 text-sm text-[#ccd6e0]">
+<span class="material-symbols-outlined text-[16px] text-[#9dabb9]">local_shipping</span>
+<span>FedEx Express</span>
+</div>
+<div class="h-px bg-[#3b4754] my-1"></div>
+<button class="text-xs font-bold text-primary hover:text-white text-left">Print Shipping Manifest</button>
+</div>
+<!-- Card 2 -->
+<div class="bg-[#283039] p-4 rounded-lg shadow-sm border border-transparent flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<p class="text-white font-mono font-bold">#ORD-6609</p>
+<span class="material-symbols-outlined text-emerald-500">check_circle</span>
+</div>
+<div class="flex items-center gap-2 text-sm text-[#ccd6e0]">
+<span class="material-symbols-outlined text-[16px] text-[#9dabb9]">local_shipping</span>
+<span>DHL Standard</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Action Button for Mobile -->
+<button class="md:hidden absolute bottom-6 right-6 size-14 rounded-full bg-primary text-white shadow-lg flex items-center justify-center z-50">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+</button>
+</main>
+</div>
+</body></html>

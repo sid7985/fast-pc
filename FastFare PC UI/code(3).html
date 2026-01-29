@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FastFare Pro: Hero &amp; Services Grid</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#ff6229",
+              "primary-dark": "#e54d1a",
+              "background-light": "#f8f6f5",
+              "background-dark": "#23140f",
+              "surface-light": "#ffffff",
+              "surface-dark": "#2d1b16",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {
+              "DEFAULT": "0.5rem",
+              "lg": "1rem",
+              "xl": "1.5rem",
+              "2xl": "2rem",
+              "full": "9999px"
+            },
+            boxShadow: {
+              'glow': '0 0 20px rgba(255, 98, 41, 0.3)',
+              'card': '0 10px 40px -10px rgba(0,0,0,0.08)',
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        /* Custom animations for the 'typewriter' cursor effect */
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#181210] dark:text-white font-display overflow-x-hidden antialiased selection:bg-primary/30">
+<!-- Sticky Header -->
+<header class="sticky top-0 z-50 w-full border-b border-[#f5f1f0] dark:border-[#3a2520] bg-white/90 dark:bg-[#23140f]/90 backdrop-blur-md">
+<div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+<!-- Logo -->
+<div class="flex items-center gap-3">
+<div class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white shadow-glow">
+<span class="material-symbols-outlined text-2xl">local_shipping</span>
+</div>
+<span class="text-xl font-bold tracking-tight text-[#181210] dark:text-white">FastFare<span class="text-primary">Pro</span></span>
+</div>
+<!-- Desktop Nav -->
+<nav class="hidden md:flex items-center gap-8">
+<div class="group relative">
+<button class="flex items-center gap-1 text-sm font-medium text-[#181210] dark:text-gray-200 hover:text-primary dark:hover:text-primary transition-colors">
+                        Solutions
+                        <span class="material-symbols-outlined text-[20px]">keyboard_arrow_down</span>
+</button>
+<!-- Mega Menu Hint (Visual only for design) -->
+<div class="absolute top-full left-1/2 -translate-x-1/2 mt-4 hidden w-[600px] rounded-2xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-[#2d1b16] p-4 shadow-2xl opacity-0 translate-y-2 group-hover:block group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
+<div class="grid grid-cols-2 gap-4">
+<a class="flex items-start gap-3 rounded-lg p-3 hover:bg-gray-50 dark:hover:bg-white/5" href="#">
+<span class="material-symbols-outlined text-primary">rocket_launch</span>
+<div>
+<div class="font-semibold text-sm dark:text-white">Express Shipping</div>
+<div class="text-xs text-gray-500">Same-day delivery solutions</div>
+</div>
+</a>
+<a class="flex items-start gap-3 rounded-lg p-3 hover:bg-gray-50 dark:hover:bg-white/5" href="#">
+<span class="material-symbols-outlined text-primary">warehouse</span>
+<div>
+<div class="font-semibold text-sm dark:text-white">Warehousing</div>
+<div class="text-xs text-gray-500">Smart storage across 50+ cities</div>
+</div>
+</a>
+</div>
+</div>
+</div>
+<a class="text-sm font-medium text-[#181210] dark:text-gray-200 hover:text-primary transition-colors" href="#">Products</a>
+<a class="text-sm font-medium text-[#181210] dark:text-gray-200 hover:text-primary transition-colors" href="#">Pricing</a>
+<a class="text-sm font-medium text-[#181210] dark:text-gray-200 hover:text-primary transition-colors" href="#">Track Order</a>
+</nav>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<a class="hidden sm:block text-sm font-medium text-[#181210] dark:text-white hover:text-primary" href="#">Log In</a>
+<button class="flex h-10 items-center justify-center rounded-lg bg-gradient-to-r from-primary to-[#ff8c61] px-6 text-sm font-bold text-white shadow-lg shadow-primary/30 transition-transform hover:scale-105 active:scale-95">
+                    Sign Up Free
+                </button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main>
+<!-- Hero Section -->
+<section class="relative overflow-hidden pt-12 pb-20 lg:pt-24 lg:pb-32">
+<!-- Background Decoration -->
+<div class="absolute top-0 right-0 -z-10 h-[800px] w-[800px] translate-x-1/3 -translate-y-1/4 rounded-full bg-primary/5 blur-3xl dark:bg-primary/10"></div>
+<div class="absolute bottom-0 left-0 -z-10 h-[600px] w-[600px] -translate-x-1/3 translate-y-1/4 rounded-full bg-blue-500/5 blur-3xl dark:bg-blue-500/10"></div>
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Left Content (60% approximate) -->
+<div class="lg:col-span-7 flex flex-col gap-8">
+<!-- Text Content -->
+<div class="flex flex-col gap-4">
+<div class="inline-flex w-fit items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-semibold text-primary dark:bg-primary/10">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+                                #1 Logistics Platform for B2B
+                            </div>
+<h1 class="text-4xl font-black leading-[1.1] tracking-tight text-[#181210] dark:text-white sm:text-5xl lg:text-6xl">
+                                Your Complete B2B <br/>
+                                Logistics Solution for <br/>
+<span class="bg-gradient-to-r from-primary to-[#ff8c61] bg-clip-text text-transparent">E-commerce</span><span class="cursor-blink ml-1 inline-block h-[0.8em] w-1 bg-primary align-middle"></span>
+</h1>
+<p class="max-w-xl text-lg text-gray-600 dark:text-gray-300">
+                                Ship faster, cheaper, and smarter. Access AI-driven courier selection, automated workflows, and real-time tracking in one dashboard.
+                            </p>
+</div>
+<!-- Calculator Widget -->
+<div class="mt-4 w-full max-w-2xl rounded-2xl bg-white p-6 shadow-card dark:bg-surface-dark border border-gray-100 dark:border-gray-800">
+<div class="mb-4 flex items-center justify-between">
+<h3 class="text-base font-bold text-[#181210] dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">calculate</span>
+                                    Shipping Rate Calculator
+                                </h3>
+<span class="text-xs font-medium text-gray-500 dark:text-gray-400">Domestic &amp; International</span>
+</div>
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-12">
+<div class="sm:col-span-4">
+<label class="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400">Pickup Pincode</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+</div>
+<input class="block w-full rounded-lg border-gray-200 bg-gray-50 py-2.5 pl-10 text-sm focus:border-primary focus:ring-primary dark:border-gray-700 dark:bg-[#1f120f] dark:text-white" placeholder="e.g. 110001" type="text"/>
+</div>
+</div>
+<div class="sm:col-span-4">
+<label class="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400">Delivery Pincode</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+<span class="material-symbols-outlined text-[18px]">near_me</span>
+</div>
+<input class="block w-full rounded-lg border-gray-200 bg-gray-50 py-2.5 pl-10 text-sm focus:border-primary focus:ring-primary dark:border-gray-700 dark:bg-[#1f120f] dark:text-white" placeholder="e.g. 560001" type="text"/>
+</div>
+</div>
+<div class="sm:col-span-4">
+<label class="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400">Weight (kg)</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+<span class="material-symbols-outlined text-[18px]">scale</span>
+</div>
+<input class="block w-full rounded-lg border-gray-200 bg-gray-50 py-2.5 pl-10 text-sm focus:border-primary focus:ring-primary dark:border-gray-700 dark:bg-[#1f120f] dark:text-white" placeholder="0.5" type="number"/>
+</div>
+</div>
+</div>
+<div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-gray-100 dark:border-gray-800 pt-4">
+<p class="text-xs text-gray-500">Calculate rates across 15+ carriers instantly.</p>
+<button class="w-full sm:w-auto flex items-center justify-center gap-2 rounded-lg bg-[#181210] px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-black dark:bg-white dark:text-[#181210] dark:hover:bg-gray-200">
+                                    Check Rates
+                                    <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Trust Bar -->
+<div class="flex flex-wrap items-center gap-8 pt-2">
+<div class="flex items-center gap-3">
+<div class="flex -space-x-3">
+<img alt="User 1" class="h-10 w-10 rounded-full border-2 border-white dark:border-[#23140f] object-cover" data-alt="Portrait of a smiling business woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBKYIcegzBO_RiN65uD1TIv4ahBPJZy1i0q7uuIBnVN2tB3aqVHBYqEbMi1M1JfFX9Q9EawkQI3F-fTFXwL4ilMjWOg0xdkUaCqFtOZOknNXLLIsmYZTBY8VEElaCdYqcRaFuBpYLp3fnNI2kvRBk34MySt5kTNZOueCUS4ntiFL6QtYCDJd-4hhcAOMDKopHEp2P3d9sCx4iEbZE53F0607Ec08jQh5-kSJx0zytOafobP5dCDZC5ZqNJ6XwAdsF1Jy2lLUnPlLk"/>
+<img alt="User 2" class="h-10 w-10 rounded-full border-2 border-white dark:border-[#23140f] object-cover" data-alt="Portrait of a business man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyBPiVwfuqjQIErdOKZwaMqOlJEgIRERKInrYSulPZeP2Vp_Ay7WLBisSYBcBHGZeieoMlef-9Y-HzFWDGpOr6zmDM5NhVO_frlwfgznPk322MjEHiIagrtgFgoUohKw1pyjHPgpWtcset4oMdQn4JCw9a-16b86dF7J2ytcE2QZFb4-F6dDa6sRdfHNI9upEsIhPi8t_SxXf7Ihad8Grw3cj-dkyOkG5Xaz9FKW7Kp78Q0mBhVYYLssDS-4VVhY6e1H05BPHmQCg"/>
+<img alt="User 3" class="h-10 w-10 rounded-full border-2 border-white dark:border-[#23140f] object-cover" data-alt="Portrait of a business man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6P68fz1KiN_MtHGFZFwXI22GaswLvLuQWXEIsq0CBx0DDGwIO7h0g8kJYt-WAuCH5fUb3MB3iXAYElVivreueFkEDM8ogVYES4LB_5ovaRyuwVIvgtGNlpXlLYWTdDexB6EUxmuKqMvpKaXY8-aAoYkb5GnYyXcyjvYFgPhvluuELj_7dyMijwvP1yGfChsnWAv1i0MEZnTbo6-Blrf_6Sw_ooJNHcF1U25QyTA3L8MyTKOBuWXIhpHBwlipPjtBNrub2IRx9ZL4"/>
+<div class="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-gray-100 text-xs font-bold text-gray-600 dark:border-[#23140f] dark:bg-gray-800 dark:text-gray-300">+2k</div>
+</div>
+<div>
+<p class="text-sm font-bold text-[#181210] dark:text-white">10,000+ Businesses</p>
+<p class="text-xs text-gray-500">Trusted globally</p>
+</div>
+</div>
+<div class="h-8 w-px bg-gray-200 dark:bg-gray-700 hidden sm:block"></div>
+<div class="flex items-center gap-3">
+<div class="flex h-10 w-10 items-center justify-center rounded-full bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400">
+<span class="material-symbols-outlined">verified_user</span>
+</div>
+<div>
+<p class="text-sm font-bold text-[#181210] dark:text-white">99.9% Uptime</p>
+<p class="text-xs text-gray-500">Service Guarantee</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Content (40% approximate) -->
+<div class="lg:col-span-5 relative h-full min-h-[400px] w-full flex items-center justify-center">
+<div class="relative w-full aspect-square md:aspect-[4/3] lg:aspect-square">
+<!-- Abstract circle bg behind image -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] rounded-full bg-gradient-to-tr from-primary/20 to-orange-100 dark:from-primary/10 dark:to-orange-900/20 blur-2xl"></div>
+<!-- 3D Illustration Placeholder using a gradient/shape composition or specific URL -->
+<!-- Since I cannot generate a real 3D image, I will use a placeholder that represents the request -->
+<img class="relative z-10 h-full w-full object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500" data-alt="3D isometric illustration of branded orange delivery boxes and a logistics truck on a stylized map" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCO9SXHiQPGuX-OREA-rn2Z7N_k_9XFMWDuDBfmtTCsEYCBRtxN6GNUlXylC57d-cDpIGyhICiEZJpZu2AVI9ULsqBLL4WntzFrszvx36gZ3wB_ovlT6ERTHEjd9xt4GOidm6nLoKBLp09E5bt97uW5cK4cZA1Y7GMZRzzusORp9EgLVIqwbKZuC41sXnW0umFl2ztiUp104MGcclNTnTlSXM3P-F242R0am0vmrkBg8sAau6QHLOJqXW2lu66sf5cczOCudxBLOEc"/>
+<!-- Floating Elements -->
+<div class="absolute top-[20%] right-0 z-20 animate-bounce p-3 bg-white dark:bg-surface-dark rounded-xl shadow-lg border border-gray-100 dark:border-gray-800">
+<div class="flex items-center gap-2">
+<div class="h-2 w-2 rounded-full bg-green-500"></div>
+<span class="text-xs font-bold">Order Delivered</span>
+</div>
+</div>
+<div class="absolute bottom-[20%] left-0 z-20 animate-[bounce_3s_infinite] p-3 bg-white dark:bg-surface-dark rounded-xl shadow-lg border border-gray-100 dark:border-gray-800">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">local_shipping</span>
+<span class="text-xs font-bold">In Transit</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Services / Solutions Grid -->
+<section class="py-16 bg-white dark:bg-[#1f120f] border-t border-gray-100 dark:border-[#2d1b16]">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<div class="mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+<div class="max-w-2xl">
+<h2 class="text-3xl font-bold tracking-tight text-[#181210] dark:text-white sm:text-4xl">
+                            Everything you need to scale
+                        </h2>
+<p class="mt-4 text-lg text-gray-500 dark:text-gray-400">
+                            Our platform unifies the entire logistics lifecycle. From first mile to last mile, we've got you covered.
+                        </p>
+</div>
+<a class="group flex items-center gap-2 text-primary font-semibold hover:text-primary-dark transition-colors" href="#">
+                        View all solutions
+                        <span class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Card 1 -->
+<div class="group relative overflow-hidden rounded-2xl border border-gray-100 bg-background-light p-6 transition-all hover:-translate-y-1 hover:shadow-lg dark:border-gray-800 dark:bg-surface-dark dark:hover:shadow-glow/10">
+<div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-orange-100 text-primary dark:bg-primary/20">
+<span class="material-symbols-outlined">rocket_launch</span>
+</div>
+<h3 class="mb-2 text-lg font-bold text-[#181210] dark:text-white">Hyper-local Delivery</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">
+                            Deliver within the city in hours. Perfect for food, grocery, and pharmacy.
+                        </p>
+</div>
+<!-- Card 2 -->
+<div class="group relative overflow-hidden rounded-2xl border border-gray-100 bg-background-light p-6 transition-all hover:-translate-y-1 hover:shadow-lg dark:border-gray-800 dark:bg-surface-dark dark:hover:shadow-glow/10">
+<div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400">
+<span class="material-symbols-outlined">local_shipping</span>
+</div>
+<h3 class="mb-2 text-lg font-bold text-[#181210] dark:text-white">Intercity Courier</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">
+                            Cost-effective shipping across 29,000+ pincodes with top carriers.
+                        </p>
+</div>
+<!-- Card 3 -->
+<div class="group relative overflow-hidden rounded-2xl border border-gray-100 bg-background-light p-6 transition-all hover:-translate-y-1 hover:shadow-lg dark:border-gray-800 dark:bg-surface-dark dark:hover:shadow-glow/10">
+<div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-purple-100 text-purple-600 dark:bg-purple-900/30 dark:text-purple-400">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<h3 class="mb-2 text-lg font-bold text-[#181210] dark:text-white">Cargo Shipping</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">
+                            B2B bulk movements with dedicated support for heavy loads (20kg+).
+                        </p>
+</div>
+<!-- Card 4 -->
+<div class="group relative overflow-hidden rounded-2xl border border-gray-100 bg-background-light p-6 transition-all hover:-translate-y-1 hover:shadow-lg dark:border-gray-800 dark:bg-surface-dark dark:hover:shadow-glow/10">
+<div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400">
+<span class="material-symbols-outlined">storefront</span>
+</div>
+<h3 class="mb-2 text-lg font-bold text-[#181210] dark:text-white">Fulfillment</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">
+                            Store inventory in our tech-enabled warehouses for faster delivery.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-white dark:bg-[#23140f] border-t border-[#f5f1f0] dark:border-[#3a2520]">
+<div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+<div class="flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+<span class="text-lg font-bold text-[#181210] dark:text-white">FastFare<span class="text-primary">Pro</span></span>
+</div>
+<div class="flex flex-wrap justify-center gap-8 text-sm text-gray-500 dark:text-gray-400">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Support</a>
+<a class="hover:text-primary transition-colors" href="#">Carrers</a>
+</div>
+<div class="flex gap-4">
+<a class="text-gray-400 hover:text-primary transition-colors" href="#">
+<span class="sr-only">Facebook</span>
+<svg class="h-6 w-6" fill="currentColor" viewbox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"></path></svg>
+</a>
+<a class="text-gray-400 hover:text-primary transition-colors" href="#">
+<span class="sr-only">Twitter</span>
+<svg class="h-6 w-6" fill="currentColor" viewbox="0 0 24 24"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"></path></svg>
+</a>
+<a class="text-gray-400 hover:text-primary transition-colors" href="#">
+<span class="sr-only">LinkedIn</span>
+<svg class="h-6 w-6" fill="currentColor" viewbox="0 0 24 24"><path clip-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" fill-rule="evenodd"></path></svg>
+</a>
+</div>
+</div>
+<div class="mt-8 border-t border-gray-100 dark:border-gray-800 pt-8 text-center">
+<p class="text-sm text-gray-400">© 2024 FastFare Pro. All rights reserved.</p>
+</div>
+</div>
+</footer>
+</body></html>

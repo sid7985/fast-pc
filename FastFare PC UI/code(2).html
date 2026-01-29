@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Branded Buyer Tracking Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1346ec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101422",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for cleaner look in overflow areas if needed */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col min-h-screen w-full bg-background-light dark:bg-background-dark text-[#111318] dark:text-white font-display overflow-x-hidden antialiased">
+<!-- Header -->
+<header class="sticky top-0 z-50 w-full bg-white dark:bg-[#1a202c] border-b border-[#f0f1f4] dark:border-gray-800 px-6 py-4">
+<div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+<!-- Merchant Brand -->
+<div class="flex items-center gap-3">
+<div class="size-10 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-primary text-2xl">storefront</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight">LuxeLiving Co.</h2>
+</div>
+<!-- Rating Widget -->
+<div class="flex items-center gap-4 bg-gray-50 dark:bg-gray-800 px-4 py-2 rounded-lg border border-gray-100 dark:border-gray-700">
+<span class="text-sm font-medium text-gray-600 dark:text-gray-300 hidden sm:block">Rate your experience:</span>
+<div class="flex gap-1">
+<button class="text-yellow-400 hover:scale-110 transition-transform"><span class="material-symbols-outlined filled">star</span></button>
+<button class="text-yellow-400 hover:scale-110 transition-transform"><span class="material-symbols-outlined filled">star</span></button>
+<button class="text-yellow-400 hover:scale-110 transition-transform"><span class="material-symbols-outlined filled">star</span></button>
+<button class="text-yellow-400 hover:scale-110 transition-transform"><span class="material-symbols-outlined filled">star</span></button>
+<button class="text-gray-300 dark:text-gray-600 hover:text-yellow-400 hover:scale-110 transition-transform"><span class="material-symbols-outlined">star</span></button>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow w-full max-w-6xl mx-auto px-4 sm:px-6 py-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Tracking Status (8 cols) -->
+<div class="lg:col-span-8 space-y-6">
+<!-- Status Card (Hero) -->
+<div class="bg-white dark:bg-[#1e2536] rounded-xl border border-[#f0f1f4] dark:border-gray-800 p-6 sm:p-8 shadow-sm">
+<!-- Heading Area -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+<div>
+<h1 class="text-3xl sm:text-4xl font-black tracking-tight leading-tight mb-2">Arriving by Thursday, Oct 24</h1>
+<p class="text-gray-500 dark:text-gray-400 font-medium">Order #123456789 via FedEx</p>
+</div>
+<div class="relative flex items-center gap-2 bg-primary/10 dark:bg-primary/20 text-primary px-4 py-2 rounded-full border border-primary/20">
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+</span>
+<span class="text-sm font-bold uppercase tracking-wide">In Transit</span>
+</div>
+</div>
+<!-- Horizontal Progress Bar -->
+<div class="relative w-full mb-10 px-2">
+<!-- Connecting Line Background -->
+<div class="absolute top-1/2 left-0 w-full h-1 bg-gray-100 dark:bg-gray-700 -translate-y-1/2 rounded-full -z-10"></div>
+<!-- Active Line -->
+<div class="absolute top-1/2 left-0 w-3/4 h-1 bg-primary -translate-y-1/2 rounded-full -z-10 transition-all duration-1000"></div>
+<div class="flex justify-between w-full">
+<!-- Step 1: Ordered -->
+<div class="flex flex-col items-center gap-2">
+<div class="size-8 rounded-full bg-primary text-white flex items-center justify-center shadow-md ring-4 ring-white dark:ring-[#1e2536]">
+<span class="material-symbols-outlined text-lg">check</span>
+</div>
+<span class="text-xs sm:text-sm font-semibold text-primary">Ordered</span>
+</div>
+<!-- Step 2: Shipped -->
+<div class="flex flex-col items-center gap-2">
+<div class="size-8 rounded-full bg-primary text-white flex items-center justify-center shadow-md ring-4 ring-white dark:ring-[#1e2536]">
+<span class="material-symbols-outlined text-lg">local_shipping</span>
+</div>
+<span class="text-xs sm:text-sm font-semibold text-primary">Shipped</span>
+</div>
+<!-- Step 3: Out for Delivery (Active) -->
+<div class="flex flex-col items-center gap-2">
+<div class="size-10 -mt-1 rounded-full bg-primary text-white flex items-center justify-center shadow-lg ring-4 ring-white dark:ring-[#1e2536] animate-pulse">
+<span class="material-symbols-outlined text-xl">local_shipping</span>
+</div>
+<span class="text-xs sm:text-sm font-bold text-primary">In Transit</span>
+</div>
+<!-- Step 4: Delivered -->
+<div class="flex flex-col items-center gap-2">
+<div class="size-8 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-400 dark:text-gray-500 flex items-center justify-center ring-4 ring-white dark:ring-[#1e2536]">
+<span class="material-symbols-outlined text-lg">home</span>
+</div>
+<span class="text-xs sm:text-sm font-medium text-gray-400 dark:text-gray-500">Delivered</span>
+</div>
+</div>
+</div>
+<!-- Map/Visual Context (Optional) -->
+<div class="w-full h-48 bg-gray-100 dark:bg-gray-800 rounded-lg overflow-hidden relative">
+<!-- Abstract map pattern -->
+<div class="absolute inset-0 bg-cover bg-center opacity-60 mix-blend-multiply dark:mix-blend-normal" data-alt="Abstract map view showing streets of Chicago" data-location="Chicago Map" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDRto_dsp9wUlOZyqpazGd20gVby1zYXYDF8vF56fITBfh9SCzkKqkW9WCw5Va6rVWbCH0l5TD79P-0klj3PL63OA_CYuNat7rv2C7G00gW7o93Lshj25RTavLhHcuybItd6oRH4jAFYFgA6UKm-UmurT5mQvZXCHGNf39qgsUOMcyoU-iSFiNN4tZnJrF_y3-ixlJMFHxUJ0cZVhgsiWsPHvCipWpYznhcfmRpfZ0m1nQ9V2Y92iNrJ2oHQeppaKEZeNtOxQF-ZpM");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-white/80 via-transparent to-transparent dark:from-[#1e2536]/80"></div>
+<div class="absolute bottom-4 left-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">location_on</span>
+<div>
+<p class="text-xs font-bold uppercase text-gray-500 dark:text-gray-400">Current Location</p>
+<p class="text-lg font-bold">Chicago, IL</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Updates Timeline -->
+<div class="bg-white dark:bg-[#1e2536] rounded-xl border border-[#f0f1f4] dark:border-gray-800 p-6 sm:p-8 shadow-sm">
+<h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">history</span>
+                        Live Updates
+                    </h3>
+<div class="relative border-l-2 border-gray-100 dark:border-gray-700 ml-3 space-y-8">
+<!-- Latest Event -->
+<div class="relative pl-8">
+<div class="absolute -left-[9px] top-1 size-4 rounded-full bg-primary border-4 border-white dark:border-[#1e2536]"></div>
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-1">
+<div>
+<p class="text-base font-bold text-[#111318] dark:text-white">Arrived at distribution facility</p>
+<p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Chicago, IL • Your package is being processed for final delivery.</p>
+</div>
+<span class="text-sm font-medium text-primary whitespace-nowrap">Today, 8:30 AM</span>
+</div>
+</div>
+<!-- Past Event 1 -->
+<div class="relative pl-8">
+<div class="absolute -left-[9px] top-1 size-4 rounded-full bg-gray-300 dark:bg-gray-600 border-4 border-white dark:border-[#1e2536]"></div>
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-1">
+<div>
+<p class="text-base font-medium text-gray-700 dark:text-gray-300">Departed from merchant facility</p>
+<p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Austin, TX</p>
+</div>
+<span class="text-sm text-gray-400 whitespace-nowrap">Yesterday, 4:00 PM</span>
+</div>
+</div>
+<!-- Past Event 2 -->
+<div class="relative pl-8">
+<div class="absolute -left-[9px] top-1 size-4 rounded-full bg-gray-300 dark:bg-gray-600 border-4 border-white dark:border-[#1e2536]"></div>
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-1">
+<div>
+<p class="text-base font-medium text-gray-700 dark:text-gray-300">Label Created</p>
+<p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Shipping information received.</p>
+</div>
+<span class="text-sm text-gray-400 whitespace-nowrap">Oct 21, 10:15 AM</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Sidebar / Engagement (4 cols) -->
+<div class="lg:col-span-4 space-y-6">
+<!-- Promotional Banner -->
+<div class="bg-gradient-to-br from-[#1346ec] to-[#0a2ab0] rounded-xl p-6 text-white shadow-lg relative overflow-hidden group">
+<div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-white/10 rounded-full blur-2xl"></div>
+<div class="absolute bottom-0 left-0 -mb-4 -ml-4 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+<div class="relative z-10">
+<span class="inline-block px-2 py-1 bg-white/20 rounded text-xs font-bold mb-3 uppercase tracking-wider backdrop-blur-sm">Exclusive Offer</span>
+<h3 class="text-2xl font-black mb-2 leading-tight">Get 10% Off Your Next Order</h3>
+<p class="text-blue-100 text-sm mb-4">As a thank you for shopping with us, enjoy a discount on us!</p>
+<div class="flex items-center gap-2 bg-white/10 border border-white/20 rounded-lg p-2 mb-4 backdrop-blur-sm">
+<span class="font-mono text-lg font-bold tracking-widest flex-1 text-center border-r border-white/20 pr-2">SAVE10</span>
+<button class="text-xs font-bold uppercase px-2 hover:text-blue-200 transition-colors">Copy</button>
+</div>
+<button class="w-full bg-white text-primary font-bold py-3 rounded-lg hover:bg-gray-50 transition-colors shadow-sm">Shop New Arrivals</button>
+</div>
+</div>
+<!-- Product Recommendations -->
+<div class="bg-white dark:bg-[#1e2536] rounded-xl border border-[#f0f1f4] dark:border-gray-800 overflow-hidden shadow-sm">
+<div class="p-4 border-b border-[#f0f1f4] dark:border-gray-800 flex justify-between items-center">
+<h3 class="font-bold text-lg">Complete the look</h3>
+<div class="flex gap-1">
+<button class="size-8 flex items-center justify-center rounded-full bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+</button>
+<button class="size-8 flex items-center justify-center rounded-full bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors">
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="p-4 space-y-4">
+<!-- Product 1 -->
+<div class="flex gap-4 group cursor-pointer">
+<div class="size-20 rounded-lg bg-gray-100 dark:bg-gray-700 overflow-hidden shrink-0 relative">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-500" data-alt="Modern beige handbag" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDyUWi0sJD1ZiAqB5Sd5CKS7xyvBgtEunhzqpG8jE85C2kzeX4zLmVSoJWc3itKCyy7l8_4EufG6Pw0LI3a-4al_Gs0sVJSoo_6AFCQoVL5Jo3U7TmjQOLpK2P1i503iyzl7vLWywPEcW28qtJIj-dHhWW8y4z7BjjaOFpQrMyb7AbH1HxpgISE_5s6Ed3EDmy1tmTcxd8XtZV79c4Aw3MRFVDXZU70dhbfAzaC6xd_NhjWnSzRGvzVGcV8Whs7pT5HHx8ua60dZkw");'></div>
+</div>
+<div class="flex flex-col justify-center">
+<h4 class="font-semibold text-sm line-clamp-2 leading-tight group-hover:text-primary transition-colors">Minimalist Leather Tote Bag</h4>
+<p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Accessories</p>
+<p class="font-bold text-sm mt-1">$129.00</p>
+</div>
+</div>
+<div class="h-px bg-gray-100 dark:bg-gray-800 w-full"></div>
+<!-- Product 2 -->
+<div class="flex gap-4 group cursor-pointer">
+<div class="size-20 rounded-lg bg-gray-100 dark:bg-gray-700 overflow-hidden shrink-0 relative">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-500" data-alt="Classic silver wristwatch" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAP9vSB6dAEkuohDgpsixaCvuNiM6NV-HELJH3_0eXSe-AVV2PnjDj9kXbAjP-eKGhjFjLQDQc8f0gf34qK5nBYEQoDpkjG3vGSbAdoqFYNVJePYwi4cgg3yB4DDL2MXINshs0tgJVayPB-9Heb_Cqlrk8-kVJY4oxWlAxsNIoYDUHmApLQp2xf8DnU8_kSgN-ZvqVYz-y1AjZdhh-iWmwCxfsLQZgJBEtG1t8MHOz4gxqQ5bfEEj0xo8kSGYIFpWuKOKVN9HqfBto");'></div>
+</div>
+<div class="flex flex-col justify-center">
+<h4 class="font-semibold text-sm line-clamp-2 leading-tight group-hover:text-primary transition-colors">Classic Silver Chronograph</h4>
+<p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Jewelry</p>
+<p class="font-bold text-sm mt-1">$245.00</p>
+</div>
+</div>
+</div>
+<div class="p-4 bg-gray-50 dark:bg-gray-800/50 text-center">
+<a class="text-sm font-bold text-primary hover:underline" href="#">View all recommendations</a>
+</div>
+</div>
+<!-- Help Section -->
+<div class="bg-white dark:bg-[#1e2536] rounded-xl border border-[#f0f1f4] dark:border-gray-800 p-6 shadow-sm">
+<h3 class="font-bold text-lg mb-4">Need Help?</h3>
+<div class="space-y-3">
+<button class="w-full flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors group">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">mail</span>
+</div>
+<span class="font-medium text-sm">Contact Support</span>
+</div>
+<span class="material-symbols-outlined text-gray-400 group-hover:text-primary text-lg">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors group">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">help</span>
+</div>
+<span class="font-medium text-sm">FAQs</span>
+</div>
+<span class="material-symbols-outlined text-gray-400 group-hover:text-primary text-lg">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-auto py-8 border-t border-[#f0f1f4] dark:border-gray-800 bg-white dark:bg-[#1a202c]">
+<div class="max-w-6xl mx-auto px-6 flex flex-col items-center justify-center gap-4">
+<div class="flex items-center gap-2 text-gray-400 dark:text-gray-500">
+<span class="material-symbols-outlined text-xl">bolt</span>
+<span class="text-sm font-medium tracking-wide uppercase">Powered by FastFare</span>
+</div>
+<div class="flex gap-6 text-sm text-gray-500 dark:text-gray-400">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+</div>
+<p class="text-xs text-gray-400 text-center mt-2">© 2024 FastFare Logistics, Inc. All rights reserved.</p>
+</div>
+</footer>
+</body></html>

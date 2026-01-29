@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FastFare Seller Onboarding - Bank &amp; Wallet Setup</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec7f13",
+                        "primary-hover": "#d66e0d",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#2d241b",
+                        "border-light": "#e6e0db",
+                        "border-dark": "#3e342b",
+                        "text-main": "#181411",
+                        "text-secondary": "#897561",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: rgba(0,0,0,0.1);
+            border-radius: 20px;
+        }
+        .form-radio:checked {
+            background-color: #ec7f13;
+            border-color: #ec7f13;
+        }
+        .step-connector::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            width: 100%;
+            height: 2px;
+            background-color: #e6e0db;
+            transform: translateY(-50%);
+            z-index: 0;
+        }
+        .step-connector.active::after {
+            background-color: #ec7f13;
+        }
+        .step-item:last-child .step-connector::after {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-main dark:text-white font-display antialiased min-h-screen flex flex-col">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 bg-surface-light dark:bg-surface-dark border-b border-border-light dark:border-border-dark px-6 py-3 shadow-sm">
+<div class="max-w-7xl mx-auto flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="bg-primary/10 p-2 rounded-lg text-primary">
+<span class="material-symbols-outlined text-2xl">local_shipping</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight text-text-main dark:text-white">FastFare <span class="text-text-secondary font-medium">Seller Hub</span></h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center gap-2 text-sm text-text-secondary">
+<span class="material-symbols-outlined text-lg">help</span>
+<span>Help Center</span>
+</div>
+<div class="flex items-center gap-3 pl-6 border-l border-border-light dark:border-border-dark">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-semibold leading-none">Apex Logistics</p>
+<p class="text-xs text-text-secondary mt-1">ID: FF-88291</p>
+</div>
+<div class="h-10 w-10 rounded-full bg-cover bg-center border-2 border-white dark:border-surface-dark shadow-sm" data-alt="Profile picture of a smiling man in a suit" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAy-WghQhwiWO5kYXHF8tN5p4myI4RFBIp5ziqNurXhRNUIZvwMvb6RvYBxk_Oj_AvlmTAHKQ0QwSJ605A_3XN8YuiaDoz-MWLFJIDkv7KtgYzlsJ1O9gqojS20KOQO7cjlgz0WyAMEZ8gwtS_81v8N6jlfFeg2zRqpPf6jVR-Qz18PkDKeqFM-ALProes1VUSXUMp8yWt6aMhJ9Fv1OomMShLoeUCBGCxsr7uCK0AyIG93fFIRdEg8w0_Yy8Y1UuPDAuSoYMknk9c');"></div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Wrapper -->
+<main class="flex-grow flex flex-col items-center py-8 px-4 sm:px-6">
+<!-- Stepper -->
+<div class="w-full max-w-4xl mb-10">
+<div class="flex justify-between relative">
+<!-- Step 1: Account -->
+<div class="flex flex-col items-center relative z-10 w-1/4 step-item">
+<div class="step-connector w-full absolute left-[50%] top-4 active"></div> <!-- Custom connector logic via CSS/JS usually, simplified here -->
+<div class="w-8 h-8 rounded-full bg-green-600 text-white flex items-center justify-center font-bold mb-2 shadow-sm ring-4 ring-white dark:ring-background-dark">
+<span class="material-symbols-outlined text-lg">check</span>
+</div>
+<span class="text-xs font-semibold text-green-700 dark:text-green-500 uppercase tracking-wide">Account</span>
+</div>
+<!-- Step 2: KYC -->
+<div class="flex flex-col items-center relative z-10 w-1/4 step-item">
+<div class="step-connector w-full absolute left-[50%] top-4 active"></div>
+<div class="w-8 h-8 rounded-full bg-green-600 text-white flex items-center justify-center font-bold mb-2 shadow-sm ring-4 ring-white dark:ring-background-dark">
+<span class="material-symbols-outlined text-lg">check</span>
+</div>
+<span class="text-xs font-semibold text-green-700 dark:text-green-500 uppercase tracking-wide">KYC Verified</span>
+</div>
+<!-- Step 3: Bank & Wallet (Active) -->
+<div class="flex flex-col items-center relative z-10 w-1/4 step-item">
+<div class="step-connector w-full absolute left-[50%] top-4"></div>
+<div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold mb-2 shadow-md ring-4 ring-primary/20">
+<span>3</span>
+</div>
+<span class="text-xs font-bold text-primary uppercase tracking-wide">Bank &amp; Wallet</span>
+</div>
+<!-- Step 4: Dashboard -->
+<div class="flex flex-col items-center relative z-10 w-1/4 step-item">
+<div class="w-8 h-8 rounded-full bg-white border-2 border-border-light dark:bg-surface-dark dark:border-border-dark text-text-secondary flex items-center justify-center font-bold mb-2 shadow-sm ring-4 ring-white dark:ring-background-dark">
+<span>4</span>
+</div>
+<span class="text-xs font-medium text-text-secondary uppercase tracking-wide">Dashboard</span>
+</div>
+</div>
+</div>
+<!-- Page Heading -->
+<div class="w-full max-w-6xl mb-8 text-center md:text-left">
+<h2 class="text-3xl font-black tracking-tight text-text-main dark:text-white mb-2">Financial Setup</h2>
+<p class="text-text-secondary dark:text-gray-400">Step 3: Connect your bank for payouts and initialize your wallet for operations.</p>
+</div>
+<!-- Split Layout Content -->
+<div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Left Column: Bank Verification -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-border-light dark:border-border-dark overflow-hidden flex flex-col h-full">
+<div class="p-6 border-b border-border-light dark:border-border-dark flex justify-between items-center bg-gray-50 dark:bg-white/5">
+<div>
+<h3 class="text-lg font-bold text-text-main dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">account_balance</span>
+                            Bank Account Verification
+                        </h3>
+<p class="text-sm text-text-secondary mt-1">We'll deposit <span class="font-bold text-text-main dark:text-white">₹1</span> to verify ownership instantly.</p>
+</div>
+<span class="material-symbols-outlined text-gray-300 text-4xl">verified_user</span>
+</div>
+<div class="p-6 flex-1 flex flex-col gap-5">
+<!-- Verification Status Alert -->
+<div class="flex items-start gap-3 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-100 dark:border-blue-800">
+<span class="material-symbols-outlined text-blue-600 dark:text-blue-400 mt-0.5">info</span>
+<div>
+<p class="text-sm font-semibold text-blue-800 dark:text-blue-200">Penny Drop Verification</p>
+<p class="text-xs text-blue-600 dark:text-blue-300 mt-1">Ensure the name below matches your bank records exactly for successful verification.</p>
+</div>
+</div>
+<div class="space-y-4">
+<label class="block">
+<span class="text-sm font-medium text-text-main dark:text-gray-200">Account Holder Name</span>
+<input class="mt-1 block w-full rounded-lg border-border-light dark:border-border-dark bg-white dark:bg-black/20 text-text-main dark:text-white shadow-sm focus:border-primary focus:ring-primary h-12 px-4" placeholder="e.g. Rahul Sharma" type="text" value="Rahul Sharma"/>
+</label>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<label class="block">
+<span class="text-sm font-medium text-text-main dark:text-gray-200">Account Number</span>
+<div class="relative mt-1">
+<input class="block w-full rounded-lg border-border-light dark:border-border-dark bg-white dark:bg-black/20 text-text-main dark:text-white shadow-sm focus:border-primary focus:ring-primary h-12 px-4 pr-10 font-mono tracking-wide" placeholder="0000 0000 0000" type="text" value="482910002918"/>
+<div class="absolute inset-y-0 right-0 flex items-center pr-3">
+<span class="material-symbols-outlined text-green-500 text-lg" title="Verified">check_circle</span>
+</div>
+</div>
+</label>
+<label class="block">
+<span class="text-sm font-medium text-text-main dark:text-gray-200">IFSC Code</span>
+<div class="relative mt-1">
+<input class="block w-full rounded-lg border-border-light dark:border-border-dark bg-white dark:bg-black/20 text-text-main dark:text-white shadow-sm focus:border-primary focus:ring-primary h-12 px-4 uppercase" placeholder="SBIN000XXXX" type="text" value="HDFC0001234"/>
+<button class="absolute inset-y-0 right-2 my-2 px-3 text-xs font-medium text-primary bg-primary/10 rounded hover:bg-primary/20 transition-colors">
+                                        Find
+                                    </button>
+</div>
+</label>
+</div>
+<!-- Auto-detected Bank -->
+<div class="p-4 bg-gray-50 dark:bg-white/5 rounded-lg border border-dashed border-border-light dark:border-border-dark flex items-center gap-3">
+<div class="h-10 w-10 bg-white rounded-full flex items-center justify-center shadow-sm p-1">
+<img alt="HDFC Bank Logo" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgiEGIM7hXXFCgQ84QpV24a98PHDtdxMIHWuM2CcXM4JB4gWLSsAPVbsSvGtFQlrt892WMkcwYHkC6ggIOBmTupY9FlKQIGdxjl34Ibz7ECW1f2gE-BtoTekOHDmaLs6qFsG4xoQnWN7IZ9BP7OX02-Lkox0N6Hudj0g_LNS41RDIgwmgSrfemy4RgZmDoXJLmjyx41tw1EtbHDOMJDfLV0764SVc06rvy5ZeT0YW1IzrP9cv0f5B4cv5PND-SMLbCmnsZ6iqXbME"/>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-text-main dark:text-white">HDFC Bank Ltd.</p>
+<p class="text-xs text-text-secondary">Koramangala Branch, Bangalore</p>
+</div>
+<span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold rounded uppercase tracking-wider">Verified</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Wallet Setup -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-border-light dark:border-border-dark overflow-hidden flex flex-col h-full relative">
+<!-- Promo Decoration -->
+<div class="absolute top-0 right-0 -mt-10 -mr-10 w-32 h-32 bg-primary/10 rounded-full blur-2xl pointer-events-none"></div>
+<div class="p-6 border-b border-border-light dark:border-border-dark bg-gray-50 dark:bg-white/5">
+<h3 class="text-lg font-bold text-text-main dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">account_balance_wallet</span>
+                        FastFare Wallet Setup
+                    </h3>
+<p class="text-sm text-text-secondary mt-1">Prepaid wallet for shipping labels &amp; platform fees.</p>
+</div>
+<div class="p-6 flex-1 flex flex-col gap-6">
+<!-- Promotional Banner -->
+<div class="relative overflow-hidden rounded-xl bg-gradient-to-r from-primary/10 to-orange-100 dark:from-primary/20 dark:to-orange-900/20 border border-primary/20 p-5">
+<div class="flex gap-4 items-start relative z-10">
+<div class="bg-white dark:bg-surface-dark p-2 rounded-lg shadow-sm text-primary">
+<span class="material-symbols-outlined text-2xl">redeem</span>
+</div>
+<div>
+<h4 class="font-bold text-primary-900 dark:text-primary-100 text-lg">First Recharge Offer!</h4>
+<p class="text-sm text-primary-800 dark:text-primary-200 mt-1 leading-relaxed">
+                                    Get <span class="font-bold">₹500 bonus credits</span> when you recharge for ₹2,000 or more today.
+                                </p>
+</div>
+</div>
+</div>
+<!-- Amount Input -->
+<div>
+<label class="block mb-2 text-sm font-medium text-text-main dark:text-gray-200">Initial Recharge Amount</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-4 flex items-center text-text-secondary font-bold text-lg">₹</span>
+<input class="block w-full rounded-xl border-border-light dark:border-border-dark bg-white dark:bg-black/20 text-text-main dark:text-white shadow-sm focus:border-primary focus:ring-primary h-14 pl-10 text-2xl font-bold" placeholder="0" type="number" value="2000"/>
+</div>
+<!-- Quick Chips -->
+<div class="flex gap-2 mt-3">
+<button class="px-3 py-1.5 rounded-full text-xs font-medium border border-primary bg-primary/10 text-primary ring-1 ring-primary ring-offset-1 dark:ring-offset-surface-dark">₹2,000 + ₹500 Bonus</button>
+<button class="px-3 py-1.5 rounded-full text-xs font-medium border border-border-light dark:border-border-dark bg-white dark:bg-surface-dark text-text-secondary hover:border-primary hover:text-primary transition-colors">₹5,000</button>
+<button class="px-3 py-1.5 rounded-full text-xs font-medium border border-border-light dark:border-border-dark bg-white dark:bg-surface-dark text-text-secondary hover:border-primary hover:text-primary transition-colors">₹10,000</button>
+</div>
+</div>
+<!-- Payment Method Selection -->
+<div>
+<label class="block mb-3 text-sm font-medium text-text-main dark:text-gray-200">Payment Method</label>
+<div class="grid grid-cols-3 gap-3">
+<label class="cursor-pointer relative">
+<input checked="" class="peer sr-only" name="payment_method" type="radio"/>
+<div class="rounded-lg border border-border-light dark:border-border-dark bg-white dark:bg-black/20 p-3 flex flex-col items-center gap-2 hover:border-primary peer-checked:border-primary peer-checked:bg-primary/5 transition-all h-full justify-center">
+<span class="material-symbols-outlined text-2xl text-text-secondary peer-checked:text-primary">qr_code_scanner</span>
+<span class="text-xs font-semibold text-text-main dark:text-white">UPI</span>
+</div>
+<div class="absolute top-2 right-2 hidden peer-checked:block">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+</div>
+</label>
+<label class="cursor-pointer relative">
+<input class="peer sr-only" name="payment_method" type="radio"/>
+<div class="rounded-lg border border-border-light dark:border-border-dark bg-white dark:bg-black/20 p-3 flex flex-col items-center gap-2 hover:border-primary peer-checked:border-primary peer-checked:bg-primary/5 transition-all h-full justify-center">
+<span class="material-symbols-outlined text-2xl text-text-secondary peer-checked:text-primary">credit_card</span>
+<span class="text-xs font-semibold text-text-main dark:text-white">Card</span>
+</div>
+</label>
+<label class="cursor-pointer relative">
+<input class="peer sr-only" name="payment_method" type="radio"/>
+<div class="rounded-lg border border-border-light dark:border-border-dark bg-white dark:bg-black/20 p-3 flex flex-col items-center gap-2 hover:border-primary peer-checked:border-primary peer-checked:bg-primary/5 transition-all h-full justify-center">
+<span class="material-symbols-outlined text-2xl text-text-secondary peer-checked:text-primary">account_balance</span>
+<span class="text-xs font-semibold text-text-main dark:text-white">Net Banking</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="w-full max-w-6xl mt-10 pb-10 flex items-center justify-between border-t border-border-light dark:border-border-dark pt-6">
+<button class="flex items-center gap-2 text-text-secondary hover:text-text-main font-medium transition-colors px-4 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-white/10">
+<span class="material-symbols-outlined text-lg">arrow_back</span>
+                Back to KYC
+            </button>
+<div class="flex items-center gap-4">
+<span class="text-sm text-text-secondary hidden sm:inline">Bank verification successful</span>
+<button class="bg-primary hover:bg-primary-hover text-white font-bold py-3 px-8 rounded-lg shadow-lg shadow-orange-500/20 flex items-center gap-2 transition-all transform hover:scale-[1.02]">
+                    Complete Setup
+                    <span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+</body></html>
