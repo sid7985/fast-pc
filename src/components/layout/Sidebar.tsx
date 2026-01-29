@@ -1,9 +1,10 @@
 import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Package, Truck, RotateCcw, LogOut, Settings, FileText, Container } from 'lucide-react';
+import { LayoutDashboard, Package, Truck, RotateCcw, LogOut, Settings, FileText, Container, MapPin } from 'lucide-react';
 
 const MENU_ITEMS = [
     { icon: LayoutDashboard, label: 'Overview', path: '/' },
+    { icon: MapPin, label: 'Live Tracking', path: '/tracking' },
     { icon: Package, label: 'Inventory', path: '/inventory' },
     { icon: Container, label: 'Inbound / Receiving', path: '/inbound' },
     { icon: Truck, label: 'Fleet Management', path: '/fleet' },

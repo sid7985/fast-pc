@@ -11,6 +11,7 @@ import RTDDashboard from './pages/rtd/RTDDashboard';
 import ReportsPage from './pages/reports/ReportsPage';
 import InboundPage from './pages/inbound/InboundPage';
 import SettingsPage from './pages/settings/SettingsPage';
+import LiveTrackingPage from './pages/tracking/LiveTrackingPage';
 import DriverLogin from './mobile/DriverLogin';
 import DriverHome from './mobile/DriverHome';
 import logo from './assets/logo.png';
@@ -81,6 +82,7 @@ function App() {
                     <Route path="reports" element={<ReportsPage />} />
                     <Route path="inbound" element={<InboundPage />} />
                     <Route path="settings" element={<SettingsPage />} />
+                    <Route path="tracking" element={<LiveTrackingPage />} />
                 </Route>
             </Routes>
         </Router>

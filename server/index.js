@@ -2,6 +2,8 @@ require('dotenv').config();
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
+const http = require('http');
+const { Server } = require('socket.io');
 
 const vehicleRoutes = require('./routes/vehicleRoutes');
 const driverRoutes = require('./routes/driverRoutes');
@@ -13,9 +15,26 @@ const reportRoutes = require('./routes/reportRoutes');
 const inboundRoutes = require('./routes/inboundRoutes');
 const authRoutes = require('./routes/authRoutes');
 const driverAuthRoutes = require('./routes/driverAuthRoutes');
+const { router: trackingRoutes, setIo } = require('./routes/trackingRoutes');
+const { locationSocket } = require('./socket/location.socket');
 
 const app = express();
+const httpServer = http.createServer(app);
 const PORT = process.env.PORT || 5000;
+
+// Socket.io setup with CORS for mobile/web clients
+const io = new Server(httpServer, {
+    cors: {
+        origin: "*", // Allow all origins for development
+        methods: ["GET", "POST"]
+    }
+});
+
+// Pass io to tracking routes for broadcasting
+setIo(io);
+
+// Initialize socket handlers
+locationSocket(io);
 
 // Middleware
 app.use(cors());
@@ -44,18 +63,20 @@ app.use('/api/rtd', rtdRoutes);
 app.use('/api/stats', statsRoutes);
 app.use('/api/reports', reportRoutes);
 app.use('/api/inbound', inboundRoutes);
+app.use('/api/tracking', trackingRoutes);
 
 app.get('/', (req, res) => {
-    res.send('FastFare WMS API is running...');
+    res.send('FastFare WMS API is running... (Socket.io enabled)');
 });
 
 const startServer = () => {
     // Connect to DB (Non-blocking)
     connectDB();
 
-    // Start Listener Immediately
-    app.listen(PORT, () => {
+    // Start HTTP Server with Socket.io
+    httpServer.listen(PORT, () => {
         console.log(`Server running on port ${PORT}`);
+        console.log(`Socket.io enabled for real-time tracking`);
     });
 };
 
@@ -68,4 +89,4 @@ if (require.main === module) {
     startServer();
 }
 
-module.exports = { startServer, run, app };
+module.exports = { startServer, run, app, io };

@@ -1,3 +1,93 @@
-"use strict";const t=require("electron"),i=require("node:path"),l=require("node:fs");let s,c,e;const a=process.env.VITE_DEV_SERVER_URL;function n(r){try{const o=i.join(t.app.getPath("userData"),"server-debug.log");l.appendFileSync(o,`[${new Date().toISOString()}] ${r}
-`)}catch{console.log(r)}}function d(){e=new t.BrowserWindow({width:1400,height:900,icon:i.join(c,"icon.png"),frame:!1,webPreferences:{preload:i.join(__dirname,"preload.js"),nodeIntegration:!1,contextIsolation:!0}}),e.webContents.on("did-finish-load",()=>{e==null||e.webContents.send("main-process-message",new Date().toLocaleString())}),a?e.loadURL(a):e.loadFile(i.join(s,"index.html"))}t.app.on("window-all-closed",()=>{process.platform!=="darwin"&&(t.app.quit(),e=null)});t.app.on("activate",()=>{t.BrowserWindow.getAllWindows().length===0&&d()});t.app.whenReady().then(()=>{s=i.join(__dirname,"../dist"),c=t.app.isPackaged?s:i.join(__dirname,"../public");try{let r;if(t.app.isPackaged?r=i.join(process.resourcesPath,"dist-server","server.js"):r=i.join(__dirname,"../dist-server/server.js"),n(`Attempting to require server from: ${r}`),l.existsSync(r)){process.env.PORT="5000";const o=require(r);n(`Server module loaded. Keys: ${Object.keys(o).join(", ")}`),o&&typeof o.startServer=="function"?(o.startServer(),n("Server started via startServer() method.")):o&&typeof o.run=="function"?(o.run(),n("Server started via run() method.")):n("ERROR: No startServer or run function found. Available exports: "+JSON.stringify(Object.keys(o)))}else n("ERROR: Server file not found at path: "+r)}catch(r){n(`ERROR: Failed to start server: ${r.message}
-Stack: ${r.stack}`),console.error("Failed to start server:",r)}t.ipcMain.on("window-minimize",()=>e==null?void 0:e.minimize()),t.ipcMain.on("window-maximize",()=>{e!=null&&e.isMaximized()?e.unmaximize():e==null||e.maximize()}),t.ipcMain.on("window-close",()=>e==null?void 0:e.close()),d()});
+"use strict";
+const electron = require("electron");
+const path = require("node:path");
+const fs = require("node:fs");
+let DIST;
+let VITE_PUBLIC;
+let win;
+const VITE_DEV_SERVER_URL = process.env["VITE_DEV_SERVER_URL"];
+function log(msg) {
+  try {
+    const logPath = path.join(electron.app.getPath("userData"), "server-debug.log");
+    fs.appendFileSync(logPath, `[${(/* @__PURE__ */ new Date()).toISOString()}] ${msg}
+`);
+  } catch (e) {
+    console.log(msg);
+  }
+}
+function createWindow() {
+  win = new electron.BrowserWindow({
+    width: 1400,
+    height: 900,
+    icon: path.join(VITE_PUBLIC, "icon.png"),
+    frame: false,
+    // Custom frame
+    webPreferences: {
+      preload: path.join(__dirname, "preload.js"),
+      nodeIntegration: false,
+      contextIsolation: true
+    }
+  });
+  win.webContents.on("did-finish-load", () => {
+    win == null ? void 0 : win.webContents.send("main-process-message", (/* @__PURE__ */ new Date()).toLocaleString());
+  });
+  if (VITE_DEV_SERVER_URL) {
+    win.loadURL(VITE_DEV_SERVER_URL);
+  } else {
+    win.loadFile(path.join(DIST, "index.html"));
+  }
+}
+electron.app.on("window-all-closed", () => {
+  if (process.platform !== "darwin") {
+    electron.app.quit();
+    win = null;
+  }
+});
+electron.app.on("activate", () => {
+  if (electron.BrowserWindow.getAllWindows().length === 0) {
+    createWindow();
+  }
+});
+electron.app.whenReady().then(() => {
+  DIST = path.join(__dirname, "../dist");
+  VITE_PUBLIC = electron.app.isPackaged ? DIST : path.join(__dirname, "../public");
+  try {
+    let serverPath;
+    if (electron.app.isPackaged) {
+      serverPath = path.join(process.resourcesPath, "dist-server", "server.js");
+    } else {
+      serverPath = path.join(__dirname, "../dist-server/server.js");
+    }
+    log(`Attempting to require server from: ${serverPath}`);
+    if (fs.existsSync(serverPath)) {
+      process.env.PORT = "5000";
+      const server = require(serverPath);
+      log(`Server module loaded. Keys: ${Object.keys(server).join(", ")}`);
+      if (server && typeof server.startServer === "function") {
+        server.startServer();
+        log("Server started via startServer() method.");
+      } else if (server && typeof server.run === "function") {
+        server.run();
+        log("Server started via run() method.");
+      } else {
+        log("ERROR: No startServer or run function found. Available exports: " + JSON.stringify(Object.keys(server)));
+      }
+    } else {
+      log("ERROR: Server file not found at path: " + serverPath);
+    }
+  } catch (e) {
+    log(`ERROR: Failed to start server: ${e.message}
+Stack: ${e.stack}`);
+    console.error("Failed to start server:", e);
+  }
+  electron.ipcMain.on("window-minimize", () => win == null ? void 0 : win.minimize());
+  electron.ipcMain.on("window-maximize", () => {
+    if (win == null ? void 0 : win.isMaximized()) {
+      win.unmaximize();
+    } else {
+      win == null ? void 0 : win.maximize();
+    }
+  });
+  electron.ipcMain.on("window-close", () => win == null ? void 0 : win.close());
+  createWindow();
+});
