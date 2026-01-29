@@ -1,5 +1,8 @@
 node_modules/
 dist/
+dist-electron/
+dist-server/
+release/
 build/
 .env
 .DS_Store
@@ -7,3 +10,5 @@ build/
 coverage/
 .vscode/
 .idea/
+*.exe
+*.asar
